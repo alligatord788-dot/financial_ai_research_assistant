@@ -1,0 +1,894 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RAG Interview Guide - Financial AI Research Assistant</title>
+  <style>
+    :root {
+      --bg: #0b1020;
+      --panel: #111827;
+      --panel2: #162033;
+      --text: #e5e7eb;
+      --muted: #a8b3c7;
+      --line: #263247;
+      --accent: #f43f5e;
+      --accent2: #60a5fa;
+      --good: #34d399;
+      --warn: #fbbf24;
+      --bad: #fb7185;
+      --code: #07111f;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background:
+        radial-gradient(circle at top left, rgba(96, 165, 250, 0.16), transparent 30%),
+        radial-gradient(circle at top right, rgba(244, 63, 94, 0.12), transparent 28%),
+        var(--bg);
+      color: var(--text);
+      font-family: Inter, Segoe UI, Arial, sans-serif;
+      line-height: 1.65;
+    }
+
+    header {
+      padding: 44px 22px 28px;
+      border-bottom: 1px solid var(--line);
+      background: rgba(10, 15, 28, 0.72);
+    }
+
+    .wrap {
+      max-width: 1180px;
+      margin: 0 auto;
+    }
+
+    h1 {
+      margin: 0 0 10px;
+      font-size: 42px;
+      line-height: 1.12;
+      letter-spacing: 0;
+    }
+
+    .subtitle {
+      margin: 0;
+      color: var(--muted);
+      max-width: 980px;
+      font-size: 18px;
+    }
+
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: rgba(11, 16, 32, 0.94);
+      border-bottom: 1px solid var(--line);
+      backdrop-filter: blur(12px);
+    }
+
+    nav .wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 12px 22px;
+    }
+
+    nav a {
+      color: var(--text);
+      text-decoration: none;
+      border: 1px solid var(--line);
+      padding: 7px 10px;
+      border-radius: 8px;
+      font-size: 14px;
+      background: rgba(255,255,255,0.03);
+    }
+
+    nav a:hover {
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    main {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 26px 22px 70px;
+    }
+
+    section {
+      margin: 28px 0;
+      padding-top: 8px;
+    }
+
+    h2 {
+      margin: 0 0 14px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--line);
+      font-size: 26px;
+    }
+
+    h3 {
+      margin: 22px 0 10px;
+      font-size: 20px;
+      color: #fff;
+    }
+
+    p { margin: 10px 0; }
+
+    .card {
+      background: linear-gradient(180deg, rgba(22, 32, 51, 0.96), rgba(17, 24, 39, 0.96));
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 18px;
+      margin: 14px 0;
+      box-shadow: 0 20px 70px rgba(0,0,0,0.22);
+    }
+
+    .answer {
+      border-left: 4px solid var(--accent2);
+    }
+
+    .warning {
+      border-left: 4px solid var(--warn);
+    }
+
+    .success {
+      border-left: 4px solid var(--good);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 14px 0;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    th, td {
+      border: 1px solid var(--line);
+      padding: 10px 12px;
+      vertical-align: top;
+    }
+
+    th {
+      background: #1d2a42;
+      color: #fff;
+      text-align: left;
+    }
+
+    code, .mono {
+      font-family: Cascadia Code, Consolas, monospace;
+      background: rgba(148, 163, 184, 0.14);
+      color: #f8fafc;
+      padding: 2px 6px;
+      border-radius: 6px;
+    }
+
+    pre {
+      background: var(--code);
+      color: #dbeafe;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 15px;
+      overflow-x: auto;
+      line-height: 1.55;
+    }
+
+    ul, ol { padding-left: 24px; }
+    li { margin: 5px 0; }
+
+    .tag {
+      display: inline-block;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 3px 9px;
+      color: var(--muted);
+      margin: 2px;
+      font-size: 13px;
+    }
+
+    .small { color: var(--muted); font-size: 14px; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <h1>RAG Interview Guide for Financial AI Research Assistant</h1>
+      <p class="subtitle">A project-connected guide explaining your current Chainlit + LangChain assistant, the new UI upgrades, and how RAG would make it more industry-level with chunking, embeddings, vector search, citations and multi-document comparison.</p>
+    </div>
+  </header>
+
+  <nav>
+    <div class="wrap">
+      <a href="#overview">Overview</a>
+      <a href="#current">Current Project</a>
+      <a href="#old-new">Old vs New</a>
+      <a href="#used-now">Used Now</a>
+      <a href="#video-style">Video Terms</a>
+      <a href="#ui">New UI Updates</a>
+      <a href="#rag">RAG Architecture</a>
+      <a href="#concepts">Concepts</a>
+      <a href="#workflow">Workflow</a>
+      <a href="#multi">Multi-Document</a>
+      <a href="#web">Web Search</a>
+      <a href="#limitations">Limitations</a>
+      <a href="#questions">Questions</a>
+      <a href="#answers">Ready Answers</a>
+    </div>
+  </nav>
+
+  <main>
+    <section id="overview">
+      <h2>1. What This Guide Is For</h2>
+      <div class="card answer">
+        <p><strong>Main idea:</strong> Your Financial AI Research Assistant is now a simple RAG-based financial Q&A system. It reads PDFs, scrapes URLs, splits the source text into chunks, creates OpenAI embeddings, stores those chunks in FAISS and retrieves the most relevant chunks before answering.</p>
+        <p><strong>RAG idea:</strong> Instead of sending a limited raw text block to the LLM, the project now searches inside the uploaded/source documents and sends only the most relevant retrieved chunks to the answer prompt.</p>
+      </div>
+
+      <h3>One-line project story</h3>
+      <p>I built a Chainlit-based Financial AI Research Assistant using LangChain, PDF reading, BeautifulSoup web scraping, OpenAI embeddings and a FAISS vector database to retrieve relevant financial source chunks before generating answers.</p>
+
+      <h3>What to be honest about</h3>
+      <div class="card warning">
+        <p><strong>Say this:</strong> "The current project uses a simple local FAISS RAG pipeline. It extracts PDF/URL text, chunks it, embeds it with OpenAI embeddings, stores it in FAISS and retrieves the top relevant chunks before generating the answer."</p>
+        <p><strong>Also be honest:</strong> this is still a learning/project version, not an enterprise system. It does not yet have persistent indexing, advanced reranking, strict page citations, access control or production monitoring.</p>
+      </div>
+
+      <h3>Direct answer: what vector database is used?</h3>
+      <div class="card warning">
+        <p><strong>In the current project:</strong> <strong>FAISS</strong> is used as the vector database in <span class="mono">rag.py</span>.</p>
+        <p><strong>Chroma is not used.</strong> Chroma is another valid vector database option, but this project uses FAISS because it is simple, local and easier to explain for a beginner-friendly RAG implementation.</p>
+      </div>
+    </section>
+
+    <section id="current">
+      <h2>2. Current Project Architecture</h2>
+      <table>
+        <tr><th>File</th><th>What it does</th><th>How to explain it</th></tr>
+        <tr><td><span class="mono">chainlit_app.py</span></td><td>Chat UI and session state</td><td>Handles API key, PDF upload, investor URLs, news URLs, source buttons, answer style and live agent activity.</td></tr>
+        <tr><td><span class="mono">tools.py</span></td><td>External tools</td><td>Contains <span class="mono">read_pdf</span> and <span class="mono">scrape_url</span>, exposed to LangChain using <span class="mono">@tool</span>.</td></tr>
+        <tr><td><span class="mono">agents.py</span></td><td>LLM, agents and prompts</td><td>Creates OpenAI model, PDF agent, web agent, writer prompt chain and summary prompt chain.</td></tr>
+        <tr><td><span class="mono">rag.py</span></td><td>RAG and vector search</td><td>Creates documents, chunks text, builds OpenAI embeddings, stores vectors in FAISS and retrieves top chunks.</td></tr>
+        <tr><td><span class="mono">pipeline.py</span></td><td>Backend workflow</td><td>Runs each step: read PDF, scrape URLs, build FAISS RAG context, write answer, write summary and stream live progress.</td></tr>
+        <tr><td><span class="mono">public/premium.css</span></td><td>Custom UI styling</td><td>Improves dark theme, buttons, typography, message spacing and input area.</td></tr>
+        <tr><td><span class="mono">public/theme.json</span></td><td>Theme variables</td><td>Defines Chainlit dark/light color variables and fonts.</td></tr>
+        <tr><td><span class="mono">.chainlit/config.toml</span></td><td>Chainlit configuration</td><td>Sets app name, wide layout, dark theme, custom CSS and modern alerts.</td></tr>
+      </table>
+
+      <h3>Current RAG flow</h3>
+      <pre>User uploads PDF / adds URLs
+-> Chainlit stores source paths and URLs
+-> pipeline.py starts
+-> PDF reader extracts report text
+-> Web reader scrapes URL text
+-> rag.py creates documents and chunks
+-> OpenAIEmbeddings converts chunks into vectors
+-> FAISS stores vectors locally
+-> similarity_search retrieves top relevant chunks
+-> write_answer prompt sends question + retrieved chunks to LLM
+-> write_summary prompt creates brief from retrieved chunks
+-> Chainlit displays answer and live activity</pre>
+
+      <h3>Why the current version is still useful</h3>
+      <ul>
+        <li>It shows LangChain agents and tools in a clean way.</li>
+        <li>It can read actual annual reports and investor pages.</li>
+        <li>It separates source collection from question asking.</li>
+        <li>It gives live agent activity, so users see what the assistant is doing.</li>
+        <li>It is simple enough to explain in an interview.</li>
+      </ul>
+    </section>
+
+    <section id="old-new">
+      <h2>Old Version vs New RAG Version</h2>
+      <p>This section helps you explain exactly what changed. The old version was a simple source-based assistant. The new version is a real beginner-friendly RAG assistant using OpenAI embeddings and FAISS.</p>
+
+      <table>
+        <tr><th>Part</th><th>Old version</th><th>New upgraded version</th><th>Why the new version is better</th></tr>
+        <tr><td>Source input</td><td>User uploaded PDF or pasted URLs.</td><td>Same: user uploads PDF and adds investor/news URLs.</td><td>The UI remains simple; the backend is stronger.</td></tr>
+        <tr><td>PDF reading</td><td>PDF text was extracted and a limited text block was used.</td><td>PDF text is extracted, converted into documents and split into chunks.</td><td>Long annual reports are handled better.</td></tr>
+        <tr><td>Web reading</td><td>BeautifulSoup scraped URL text and sent a limited text block forward.</td><td>BeautifulSoup still scrapes URLs, but the text is chunked and indexed in FAISS.</td><td>Investor/news pages become searchable by meaning.</td></tr>
+        <tr><td>Context handling</td><td>PDF text and URL text were directly combined into one research string.</td><td>Only the top relevant retrieved chunks are passed as research context.</td><td>The LLM receives focused evidence instead of noisy long text.</td></tr>
+        <tr><td>Embeddings</td><td>Not used.</td><td><span class="mono">OpenAIEmbeddings</span> converts chunks into vectors.</td><td>Semantic search becomes possible.</td></tr>
+        <tr><td>Vector database</td><td>No vector database.</td><td><span class="mono">FAISS</span> stores chunk embeddings locally during the run.</td><td>The assistant can search sources before answering.</td></tr>
+        <tr><td>Retrieval</td><td>No semantic retrieval; answer depended on extracted text.</td><td><span class="mono">similarity_search</span> retrieves top-k chunks related to the question.</td><td>Risk questions retrieve risk chunks; outlook questions retrieve outlook chunks.</td></tr>
+        <tr><td>Answer generation</td><td>Writer chain answered from raw extracted context.</td><td>Writer chain answers from retrieved RAG context.</td><td>Answers are more focused and less likely to use irrelevant text.</td></tr>
+        <tr><td>Scalability</td><td>Good for small source text, weaker for long annual reports.</td><td>Better for long PDFs and multiple URLs.</td><td>RAG is closer to industry document Q&A systems.</td></tr>
+        <tr><td>Limitations</td><td>No vector search, no chunk-level source selection.</td><td>No persistent database or strict page citations yet.</td><td>The upgraded version is stronger, with clear next improvements.</td></tr>
+      </table>
+
+      <h3>Simple answer if asked why you upgraded it</h3>
+      <div class="card answer">
+        <p>The old version extracted PDF and URL text and passed available text directly to the LLM. That worked for small sources, but annual reports are long and the relevant answer may be hidden in a small section. So I upgraded it to RAG: the project now splits sources into chunks, creates OpenAI embeddings, stores them in FAISS and retrieves only the most relevant chunks before generating the answer. This makes the assistant more accurate, scalable and closer to real document Q&A systems.</p>
+      </div>
+
+      <h3>Code-level change</h3>
+      <pre>Old pipeline:
+PDF/URL text -> direct research context -> writer chain -> answer
+
+New RAG pipeline:
+PDF/URL text -> chunks -> OpenAI embeddings -> FAISS
+-> similarity search -> retrieved chunks -> writer chain -> answer</pre>
+    </section>
+
+    <section id="used-now">
+      <h2>3. What Is Actually Used In This Project Right Now</h2>
+      <p>This section is very important. It connects GenAI/RAG words to your actual project code. The current project now includes a simple FAISS-based RAG pipeline through <span class="mono">rag.py</span>.</p>
+
+      <h3>Current project status</h3>
+      <table>
+        <tr><th>Term</th><th>Used currently?</th><th>How it appears in your project</th></tr>
+        <tr><td>LLM</td><td>Yes</td><td>OpenAI chat model is called through <span class="mono">ChatOpenAI</span> in <span class="mono">agents.py</span>.</td></tr>
+        <tr><td>API key</td><td>Yes</td><td>Entered through Chainlit settings and passed into <span class="mono">ChatOpenAI</span>.</td></tr>
+        <tr><td>LangChain agent</td><td>Yes</td><td><span class="mono">create_agent</span> creates PDF and web agents with tools.</td></tr>
+        <tr><td>Tool calling</td><td>Yes</td><td><span class="mono">read_pdf</span> and <span class="mono">scrape_url</span> are decorated with <span class="mono">@tool</span>.</td></tr>
+        <tr><td>Prompt template</td><td>Yes</td><td><span class="mono">ChatPromptTemplate.from_messages</span> creates writer and summary prompts.</td></tr>
+        <tr><td>Output parser</td><td>Yes</td><td><span class="mono">StrOutputParser</span> converts model output into plain string.</td></tr>
+        <tr><td>Context</td><td>Yes</td><td>Retrieved FAISS chunks are formatted into one <span class="mono">research</span> context string.</td></tr>
+        <tr><td>RAG</td><td>Yes</td><td><span class="mono">rag.py</span> performs chunking, embeddings, FAISS storage and semantic retrieval.</td></tr>
+        <tr><td>Chunking</td><td>Yes</td><td><span class="mono">RecursiveCharacterTextSplitter</span> splits extracted PDF/URL text into chunks.</td></tr>
+        <tr><td>Embedding</td><td>Yes</td><td><span class="mono">OpenAIEmbeddings</span> converts chunks into numeric vectors.</td></tr>
+        <tr><td>Vector database</td><td>Yes</td><td><span class="mono">FAISS.from_documents</span> stores chunk embeddings locally.</td></tr>
+        <tr><td>Similarity search</td><td>Yes</td><td><span class="mono">vector_store.similarity_search(question, k=5)</span> retrieves relevant chunks.</td></tr>
+        <tr><td>Retriever</td><td>Yes</td><td><span class="mono">retrieve_chunks</span> works as the simple retriever for the project.</td></tr>
+        <tr><td>Citations</td><td>Basic only</td><td>PDF page labels are extracted internally, but final answers do not yet give strict page-level citations.</td></tr>
+      </table>
+
+      <h3>1. LLM and API key: used in <span class="mono">agents.py</span></h3>
+      <p>This is where your project creates the OpenAI model. The API key can come from Chainlit settings or from the terminal environment variable.</p>
+      <pre>from langchain_openai import ChatOpenAI
+
+
+def get_llm(model_name="gpt-4o-mini", api_key=None):
+    if api_key:
+        return ChatOpenAI(model=model_name, temperature=0, api_key=str(api_key))
+
+    return ChatOpenAI(model=model_name, temperature=0)</pre>
+      <p><strong>Meaning:</strong> the LLM is the brain that writes answers. <span class="mono">temperature=0</span> keeps answers more stable and less creative, which is better for finance research.</p>
+
+      <h3>2. LangChain tools: used in <span class="mono">tools.py</span></h3>
+      <p>A tool is a normal Python function exposed to the agent. In your project, the agent gets two tools: one for PDFs and one for URLs.</p>
+      <pre>from langchain.tools import tool
+
+
+@tool
+def scrape_url(url: str) -> str:
+    """Scrape readable text from a financial web page URL."""
+    ...
+
+
+@tool
+def read_pdf(pdf_path: str) -> str:
+    """Read text from a PDF file path."""
+    ...</pre>
+      <p><strong>Meaning:</strong> the LLM alone cannot open a PDF or scrape a webpage. LangChain tools give the agent those abilities through Python functions.</p>
+
+      <h3>3. PDF extraction: used in <span class="mono">tools.py</span></h3>
+      <p>This is how your uploaded annual report becomes plain text.</p>
+      <pre>reader = PdfReader(pdf_path)
+pages = []
+
+for page_number, page in enumerate(reader.pages, start=1):
+    text = page.extract_text() or ""
+    if text.strip():
+        pages.append(f"\n[Page {page_number}]\n{text.strip()}")
+
+return "\n".join(pages)[:12000]</pre>
+      <p><strong>Meaning:</strong> this is not embedding-based RAG. It is direct PDF text extraction. The code reads pages, adds page labels and returns a limited text block.</p>
+
+      <h3>4. URL extraction: used in <span class="mono">tools.py</span></h3>
+      <p>This is how an investor page or news page becomes readable text.</p>
+      <pre>response = requests.get(
+    url,
+    timeout=15,
+    headers={"User-Agent": "Mozilla/5.0"},
+)
+
+soup = BeautifulSoup(response.text, "html.parser")
+for tag in soup(["script", "style", "nav", "footer", "header"]):
+    tag.decompose()
+
+text = soup.get_text(separator=" ", strip=True)
+return " ".join(text.split())[:8000]</pre>
+      <p><strong>Meaning:</strong> BeautifulSoup removes HTML noise and extracts clean page text. Again, this is direct text extraction, not vector search.</p>
+
+      <h3>5. LangChain agents: used in <span class="mono">agents.py</span></h3>
+      <p>This is where your project creates one agent for web pages and one agent for PDFs.</p>
+      <pre>from langchain.agents import create_agent
+
+
+def build_web_agent(model_name="gpt-4o-mini", api_key=None):
+    return create_agent(
+        model=get_llm(model_name, api_key),
+        tools=[scrape_url],
+    )
+
+
+def build_pdf_agent(model_name="gpt-4o-mini", api_key=None):
+    return create_agent(
+        model=get_llm(model_name, api_key),
+        tools=[read_pdf],
+    )</pre>
+      <p><strong>Meaning:</strong> this is the agentic part of your project. The PDF agent has the PDF tool. The web agent has the web scraping tool.</p>
+
+      <h3>6. Prompt template: used in <span class="mono">agents.py</span></h3>
+      <p>This is your writer prompt. It tells the LLM how to answer.</p>
+      <pre>writer_prompt = ChatPromptTemplate.from_messages(
+    [
+        (
+            "system",
+            "You are a financial research assistant. Write clear and simple research answers.",
+        ),
+        (
+            "human",
+            """
+Question:
+{question}
+
+Research content:
+{research}
+
+Write the answer in this format:
+- Short Answer
+- Key Points
+- Risks / Concerns
+- Sources Used
+""",
+        ),
+    ]
+)</pre>
+      <p><strong>Meaning:</strong> this is a structured chat prompt. The <span class="mono">{question}</span> placeholder becomes the user's question, and <span class="mono">{research}</span> becomes extracted PDF/URL text.</p>
+
+      <h3>7. LangChain chain: used in <span class="mono">agents.py</span></h3>
+      <p>This line connects the prompt, model and output parser.</p>
+      <pre>writer_chain = writer_prompt | get_llm(model_name, api_key) | StrOutputParser()
+return writer_chain.invoke({"question": question, "research": research})</pre>
+      <p><strong>Meaning:</strong> this is a fixed chain: prompt -> LLM -> string output. It is different from an agent because it does not decide tools; it only writes the final answer.</p>
+
+      <h3>8. Current context building: used in <span class="mono">pipeline.py</span></h3>
+      <p>This is where your current project combines the PDF and URL outputs.</p>
+      <pre>research = (
+    f"PDF CONTENT:\n{state['pdf_content']}\n\n"
+    f"WEB CONTENT:\n{state['web_content']}"
+)
+rag_result = create_rag_context(
+    question=question,
+    pdf_text=state["pdf_content"],
+    web_items=web_items,
+    pdf_name=state["pdf_name"],
+    api_key=api_key,
+)
+
+state["research"] = rag_result["context"]
+state["answer"] = write_answer(question, state["research"], model_name, api_key)</pre>
+      <p><strong>Meaning:</strong> the <span class="mono">research</span> context is now the retrieved RAG context, not the full raw PDF/web text. This is the main RAG upgrade.</p>
+
+      <h3>9. RAG code now present in <span class="mono">rag.py</span></h3>
+      <p>The project now contains the core RAG imports and operations:</p>
+      <pre>from langchain_openai import OpenAIEmbeddings
+from langchain_community.vectorstores import FAISS
+from langchain_text_splitters import RecursiveCharacterTextSplitter
+
+text_splitter = RecursiveCharacterTextSplitter(...)
+chunks = text_splitter.split_text(text)
+embeddings = OpenAIEmbeddings(...)
+vector_store = FAISS.from_documents(chunks, embeddings)
+docs = vector_store.similarity_search(question, k=5)</pre>
+      <p><strong>Meaning:</strong> FAISS, OpenAI embeddings, chunking and similarity search are now implemented. Chroma is still not used.</p>
+    </section>
+
+    <section id="video-style">
+      <h2>4. RAG Terms and Technologies From AkarshVyas-Style Videos</h2>
+      <p>The RAG videos/repos you referred to usually teach a simple pipeline: load documents, split text, create embeddings, store vectors, retrieve relevant chunks and then ask the LLM to answer from those chunks. Your current project already has the UI, source extraction, LangChain agents and prompts. The remaining RAG part would add splitting, embeddings, FAISS and retriever logic.</p>
+
+      <h3>Technology mapping for your project</h3>
+      <table>
+        <tr><th>Term / technology</th><th>Meaning</th><th>Used now?</th><th>How it fits your project</th></tr>
+        <tr><td>LangChain</td><td>Framework to connect LLMs, prompts, tools, retrievers and chains.</td><td>Yes</td><td>Used in <span class="mono">agents.py</span> for agents, prompts, chains and output parsing.</td></tr>
+        <tr><td>Chainlit</td><td>Chat UI framework for LLM apps.</td><td>Yes</td><td>Used in <span class="mono">chainlit_app.py</span> for chat, settings, PDF upload, URL buttons and live activity.</td></tr>
+        <tr><td>LLM</td><td>Large language model used to generate final answers.</td><td>Yes</td><td>OpenAI chat model through <span class="mono">ChatOpenAI</span>.</td></tr>
+        <tr><td>API key</td><td>Private key used to call model provider.</td><td>Yes</td><td>Stored through Chainlit settings and passed into <span class="mono">get_llm</span>.</td></tr>
+        <tr><td>Document loader</td><td>Component that loads source data from PDFs/web/text.</td><td>Partly</td><td>You use custom loaders/tools: <span class="mono">read_pdf</span> and <span class="mono">scrape_url</span>.</td></tr>
+        <tr><td>PyPDF / PdfReader</td><td>PDF text extraction library.</td><td>Yes</td><td><span class="mono">tools.py</span> uses <span class="mono">PdfReader</span> to extract page text.</td></tr>
+        <tr><td>BeautifulSoup</td><td>HTML parser for extracting readable webpage text.</td><td>Yes</td><td><span class="mono">scrape_url</span> cleans investor/news pages.</td></tr>
+        <tr><td>Text splitter</td><td>Splits long text into smaller chunks.</td><td>Yes</td><td><span class="mono">RecursiveCharacterTextSplitter</span> is used in <span class="mono">rag.py</span>.</td></tr>
+        <tr><td>Chunk</td><td>Small piece of a large document.</td><td>Yes</td><td>Annual report and URL text become chunks before embedding.</td></tr>
+        <tr><td>Chunk size</td><td>Approximate size of each chunk.</td><td>Yes</td><td>The current simple setting is <span class="mono">chunk_size=1000</span>.</td></tr>
+        <tr><td>Chunk overlap</td><td>Repeated text between chunks to preserve context.</td><td>Yes</td><td>The current simple setting is <span class="mono">chunk_overlap=150</span>.</td></tr>
+        <tr><td>Embedding model</td><td>Model that converts text into numeric vectors.</td><td>Yes</td><td><span class="mono">OpenAIEmbeddings</span> is used in <span class="mono">rag.py</span>.</td></tr>
+        <tr><td>Vector / embedding vector</td><td>Numeric representation of text meaning.</td><td>Yes</td><td>Each financial chunk gets one embedding vector.</td></tr>
+        <tr><td>FAISS</td><td>Local vector search library.</td><td>Yes</td><td>FAISS is the vector database used by this project.</td></tr>
+        <tr><td>Chroma</td><td>Vector database for AI apps.</td><td>No</td><td>Alternative to FAISS; not needed together with FAISS for this project.</td></tr>
+        <tr><td>Vector store</td><td>Stores embeddings and allows similarity search.</td><td>Yes</td><td>FAISS stores annual report and URL chunks in memory during each run.</td></tr>
+        <tr><td>Similarity search</td><td>Searches chunks most similar to the question.</td><td>Yes</td><td>Finds risk/highlight/outlook chunks automatically from the sources.</td></tr>
+        <tr><td>Retriever</td><td>Wrapper that fetches relevant chunks from vector store.</td><td>Yes</td><td><span class="mono">retrieve_chunks</span> replaces direct raw-text context passing.</td></tr>
+        <tr><td>Top-k</td><td>Number of chunks returned by retriever.</td><td>Yes</td><td>The current retriever returns <span class="mono">k=5</span> chunks.</td></tr>
+        <tr><td>Prompt template</td><td>Reusable prompt with placeholders.</td><td>Yes</td><td><span class="mono">ChatPromptTemplate</span> fills <span class="mono">{question}</span> and <span class="mono">{research}</span>.</td></tr>
+        <tr><td>Stuff documents chain</td><td>Chain that stuffs retrieved chunks into prompt context.</td><td>No</td><td>Future upgrade can use this idea, or keep your simple custom prompt chain.</td></tr>
+        <tr><td>Retrieval chain</td><td>Retriever + answer-generation chain.</td><td>No</td><td>Future pipeline: retriever gets chunks, LLM answers from chunks.</td></tr>
+        <tr><td>Source citation</td><td>Shows where answer came from.</td><td>Basic</td><td>Retrieved chunks include PDF/URL metadata; strict page-wise citation can be improved later.</td></tr>
+        <tr><td>Session state</td><td>Stores temporary app state for current user/session.</td><td>Yes</td><td>Chainlit user session stores API key, PDF path, URLs and answer style.</td></tr>
+        <tr><td>Tool</td><td>A function the agent can call to do external work.</td><td>Yes</td><td><span class="mono">tools.py</span> defines <span class="mono">read_pdf</span> and <span class="mono">scrape_url</span> as LangChain tools.</td></tr>
+        <tr><td>Agent</td><td>LLM-driven workflow that can decide how to use tools.</td><td>Yes</td><td><span class="mono">agents.py</span> creates a PDF agent and a web agent using <span class="mono">create_agent</span>.</td></tr>
+        <tr><td>PDF agent</td><td>Agent focused on reading PDF content.</td><td>Yes</td><td>In your project it wraps the <span class="mono">read_pdf</span> tool for annual report extraction.</td></tr>
+        <tr><td>Web agent</td><td>Agent focused on reading web pages.</td><td>Yes</td><td>In your project it wraps the <span class="mono">scrape_url</span> tool for investor/news links.</td></tr>
+        <tr><td>Writer chain</td><td>Prompt + LLM + parser pipeline that creates final answer.</td><td>Yes</td><td><span class="mono">write_answer</span> uses a prompt, <span class="mono">ChatOpenAI</span> and <span class="mono">StrOutputParser</span>.</td></tr>
+        <tr><td>Summary chain</td><td>Prompt + LLM pipeline that creates a short research brief.</td><td>Yes</td><td><span class="mono">write_summary</span> turns extracted content into a concise finance brief.</td></tr>
+        <tr><td>LCEL / pipe chain</td><td>LangChain expression syntax using <span class="mono">|</span>.</td><td>Yes</td><td>Your chain is written as <span class="mono">prompt | llm | StrOutputParser()</span>.</td></tr>
+        <tr><td>Output parser</td><td>Converts raw model output into usable Python/string output.</td><td>Yes</td><td><span class="mono">StrOutputParser</span> returns clean text for the Chainlit chat.</td></tr>
+        <tr><td>System prompt</td><td>Instruction that defines the assistant role and behavior.</td><td>Yes</td><td>Your writer prompt tells the model to act as a financial research analyst.</td></tr>
+        <tr><td>User query</td><td>The question typed by the user.</td><td>Yes</td><td>Example: “Compare the annual report and investor page; give highlights, outlook and risks.”</td></tr>
+        <tr><td>Context</td><td>Information passed to the LLM along with the question.</td><td>Yes</td><td>Current context is extracted PDF text + scraped URL text; future context will be retrieved chunks.</td></tr>
+        <tr><td>Temperature</td><td>Model setting controlling creativity/randomness.</td><td>Yes</td><td>Your <span class="mono">get_llm</span> uses low temperature for more stable finance answers.</td></tr>
+        <tr><td>Model name</td><td>Selected LLM backend.</td><td>Yes</td><td>Your project uses an OpenAI chat model through <span class="mono">ChatOpenAI</span>.</td></tr>
+        <tr><td>Environment variable</td><td>Secret stored outside code.</td><td>Yes</td><td>API key can be passed through settings or <span class="mono">OPENAI_API_KEY</span>.</td></tr>
+        <tr><td>.env file</td><td>Local file commonly used to store API keys.</td><td>Optional</td><td>Not required now because Chainlit settings can take the key, but it is common in video-style projects.</td></tr>
+        <tr><td>PyPDFLoader</td><td>LangChain PDF loader.</td><td>No</td><td>You used a simpler custom <span class="mono">PdfReader</span> loader instead.</td></tr>
+        <tr><td>WebBaseLoader</td><td>LangChain webpage loader.</td><td>No</td><td>You used custom <span class="mono">requests + BeautifulSoup</span> because it is easier to explain.</td></tr>
+        <tr><td>Document metadata</td><td>Extra source info like URL, PDF name or page number.</td><td>Basic</td><td><span class="mono">rag.py</span> stores <span class="mono">source</span> and <span class="mono">source_type</span> metadata.</td></tr>
+        <tr><td>RunnablePassthrough</td><td>LangChain helper to pass user input through a chain.</td><td>No</td><td>Useful in a future RAG chain, but your current pipeline keeps function calls simpler.</td></tr>
+        <tr><td>create_stuff_documents_chain</td><td>LangChain helper that puts retrieved docs into a prompt.</td><td>No</td><td>Future option; your current <span class="mono">write_answer</span> manually stuffs research text into the prompt.</td></tr>
+        <tr><td>create_retrieval_chain</td><td>LangChain helper connecting retriever and answer chain.</td><td>No</td><td>Future option if you want a standard RAG chain instead of a custom pipeline.</td></tr>
+        <tr><td>Indexing</td><td>Process of storing document chunks in a searchable form.</td><td>Yes</td><td>PDF and URL chunks are indexed into FAISS for the current run.</td></tr>
+        <tr><td>In-memory vector store</td><td>Vector store built fresh while app runs.</td><td>Yes</td><td>This version builds FAISS fresh each run, keeping the code easy to understand.</td></tr>
+        <tr><td>Persistent vector store</td><td>Vector store saved on disk for reuse.</td><td>No</td><td>Industry upgrade: save FAISS/Chroma index so the same report is not embedded every time.</td></tr>
+        <tr><td>Hallucination control</td><td>Reducing unsupported model answers.</td><td>Partial</td><td>Your prompts ask the model to use retrieved sources; the next improvement is stricter page/URL citations.</td></tr>
+      </table>
+
+      <h3>Simple RAG code style that matches the videos</h3>
+      <p>This is the simple style now used in <span class="mono">rag.py</span>. The actual project version uses LangChain <span class="mono">Document</span> objects so metadata like PDF name and URL can stay attached to chunks.</p>
+      <pre>from langchain_openai import OpenAIEmbeddings
+from langchain_community.vectorstores import FAISS
+from langchain_text_splitters import RecursiveCharacterTextSplitter
+
+
+def make_chunks(text):
+    splitter = RecursiveCharacterTextSplitter(
+        chunk_size=1000,
+        chunk_overlap=150,
+    )
+    return splitter.split_text(text)
+
+
+def build_faiss_store(chunks, api_key=None):
+    embeddings = OpenAIEmbeddings(api_key=api_key)
+    vector_store = FAISS.from_texts(chunks, embeddings)
+    return vector_store
+
+
+def retrieve_relevant_chunks(vector_store, question, k=4):
+    docs = vector_store.similarity_search(question, k=k)
+    return docs</pre>
+
+      <h3>How this connects to your existing project</h3>
+      <pre>Current upgraded pipeline.py:
+PDF/web text -> make_chunks()
+-> build_faiss_store()
+-> retrieve_relevant_chunks(question)
+-> retrieved context -> write_answer()</pre>
+
+      <h3>What to say if asked about video-style technologies</h3>
+      <div class="card answer">
+        <p>The RAG implementation style I am following is simple: document loading, text splitting, embeddings, FAISS vector store, similarity search, retriever and final answer generation with a prompt. My project now has this core RAG layer in <span class="mono">rag.py</span>, while still keeping Chainlit UI, PDF/web source loading and LangChain prompt chains simple enough to explain.</p>
+      </div>
+    </section>
+
+    <section id="ui">
+      <h2>5. New Chainlit UI Updates</h2>
+      <table>
+        <tr><th>Update</th><th>Where</th><th>Why it improves the project</th></tr>
+        <tr><td>Separate source buttons</td><td><span class="mono">chainlit_app.py</span></td><td>Users can separately upload annual report PDFs, add investor/result URLs, add news URLs, view sources or clear sources.</td></tr>
+        <tr><td>Answer style setting</td><td><span class="mono">ChatSettings</span> in <span class="mono">chainlit_app.py</span></td><td>User can choose Balanced, Brief or Detailed answer style without changing the code.</td></tr>
+        <tr><td>Settings for API key</td><td><span class="mono">on_chat_start</span> and <span class="mono">on_settings_update</span></td><td>API key is no longer pasted in the chat. Chat remains clean for natural questions.</td></tr>
+        <tr><td>Premium dark styling</td><td><span class="mono">public/premium.css</span></td><td>Better typography, input box, button hover state, spacing and premium dark background.</td></tr>
+        <tr><td>Theme variables</td><td><span class="mono">public/theme.json</span></td><td>Gives Chainlit components consistent dark/light colors and font settings.</td></tr>
+        <tr><td>Better welcome page</td><td><span class="mono">chainlit.md</span></td><td>Shows project-specific instructions instead of default Chainlit developer text.</td></tr>
+        <tr><td>Wide layout and modern alerts</td><td><span class="mono">.chainlit/config.toml</span></td><td>Makes the interface feel more like a research workspace.</td></tr>
+      </table>
+
+      <h3>How to explain the UI upgrade</h3>
+      <div class="card answer">
+        <p>I improved the Chainlit UI so the assistant behaves more like a real research workspace. Instead of asking the user to type a strange format like question | PDF | URL, I separated the workflow into buttons: Upload PDF Report, Add Investor URLs, Add News URLs, View Sources and Clear Sources. The chat box is now only for natural questions. I also added an answer-style setting and custom dark theme styling using Chainlit config, CSS and theme variables.</p>
+      </div>
+    </section>
+
+    <section id="rag">
+      <h2>6. What RAG Adds To This Project</h2>
+      <p><strong>RAG</strong> means Retrieval-Augmented Generation. The LLM does not answer only from memory. It first retrieves relevant information from external documents, then generates an answer using that retrieved context.</p>
+
+      <h3>Old direct-context version vs current RAG architecture</h3>
+      <table>
+        <tr><th>Part</th><th>Old direct-context project</th><th>Current RAG project</th></tr>
+        <tr><td>PDF handling</td><td>Extracted text and truncated it.</td><td>Extracts text, splits it into chunks and stores chunks with metadata.</td></tr>
+        <tr><td>URL handling</td><td>Scraped URL text and truncated it.</td><td>Scrapes URL text, splits it into chunks and stores chunks with URL metadata.</td></tr>
+        <tr><td>Search</td><td>No semantic search; selected text was passed directly.</td><td>User question is embedded and used to retrieve the most relevant chunks.</td></tr>
+        <tr><td>Storage</td><td>No vector database.</td><td>Chunks and embeddings are stored in FAISS for the current run.</td></tr>
+        <tr><td>Answer</td><td>LLM answered from extracted context.</td><td>LLM answers from retrieved source chunks.</td></tr>
+        <tr><td>Scalability</td><td>Good for small/medium source text.</td><td>Better for long annual reports and multiple documents.</td></tr>
+      </table>
+
+      <h3>RAG workflow</h3>
+      <pre>PDFs and URLs
+-> load text
+-> split text into chunks
+-> create embeddings for chunks
+-> store chunks + embeddings + metadata in vector database
+
+User question
+-> create query embedding
+-> retrieve top relevant chunks
+-> send question + chunks to LLM
+-> generate answer with citations</pre>
+
+      <h3>Why RAG is useful for finance</h3>
+      <ul>
+        <li>Annual reports are long, often 200+ pages.</li>
+        <li>Financial answers must be source-backed and verifiable.</li>
+        <li>Users may ask specific questions about risk, margins, outlook or segment performance.</li>
+        <li>RAG retrieves exact relevant sections instead of sending a random/truncated part of the report.</li>
+        <li>It can support page-level citations like annual report page 121 or investor URL section.</li>
+      </ul>
+    </section>
+
+    <section id="concepts">
+      <h2>7. RAG Concepts Explained Through Your Project</h2>
+      <table>
+        <tr><th>Concept</th><th>Simple meaning</th><th>In your Financial AI project</th></tr>
+        <tr><td>LLM</td><td>Model that reads text and writes answers.</td><td>OpenAI model called using <span class="mono">ChatOpenAI</span> in <span class="mono">agents.py</span>.</td></tr>
+        <tr><td>Prompt</td><td>Instruction given to the model.</td><td>Writer prompt asks for Short Answer, Key Points, Risks and Sources Used.</td></tr>
+        <tr><td>Context window</td><td>Maximum text the model can read at once.</td><td>Reason why RAG is useful: only retrieved chunks enter the prompt, not the full report.</td></tr>
+        <tr><td>Token</td><td>Small text unit processed by the model.</td><td>PDF text, URL text, question and answer all consume tokens.</td></tr>
+        <tr><td>Chunking</td><td>Splitting long text into smaller pieces.</td><td><span class="mono">RecursiveCharacterTextSplitter</span> creates chunks from PDF and URL text.</td></tr>
+        <tr><td>Embedding</td><td>Numeric vector representing meaning of text.</td><td><span class="mono">OpenAIEmbeddings</span> converts every chunk into a vector.</td></tr>
+        <tr><td>Vector database</td><td>Stores embeddings and searches them.</td><td>FAISS is used. Chroma is not used in this project.</td></tr>
+        <tr><td>Metadata</td><td>Extra information stored with each chunk.</td><td>PDF name, page number, source type, URL, company, year.</td></tr>
+        <tr><td>Query embedding</td><td>Embedding of the user's question.</td><td>"What are key risks?" becomes a vector and searches similar risk-related chunks.</td></tr>
+        <tr><td>Similarity search</td><td>Finding chunks close to the query vector.</td><td>Finds risk pages when user asks about risks, not random pages.</td></tr>
+        <tr><td>Retriever</td><td>Component that fetches relevant chunks.</td><td>In RAG, retriever replaces direct truncation by fetching top-k chunks.</td></tr>
+        <tr><td>Top-k</td><td>Number of chunks retrieved.</td><td>Example: retrieve top 4 or top 6 chunks for the user question.</td></tr>
+        <tr><td>Citation</td><td>Source proof for an answer.</td><td>Answer can mention PDF page number or URL used.</td></tr>
+        <tr><td>Reranking</td><td>Second-stage sorting of retrieved chunks.</td><td>Useful later to choose the best chunks among initially retrieved results.</td></tr>
+      </table>
+
+      <h3>Simple example</h3>
+      <pre>User asks:
+What are Infosys key business risks?
+
+RAG does:
+1. Convert question into embedding
+2. Search annual report chunks
+3. Retrieve chunks from Risk Factors / Legal Risk / Market Risk pages
+4. Pass only those chunks to the LLM
+5. LLM writes answer with page citations</pre>
+    </section>
+
+    <section id="workflow">
+      <h2>8. How To Upgrade Your Files With RAG</h2>
+      <p>To keep the AkarshVyas-style simplicity, do not create too many files. Add one main file: <span class="mono">rag.py</span>.</p>
+
+      <h3>Simple upgraded file structure</h3>
+      <pre>financial_ai_research_assistant/
+  chainlit_app.py   -> UI and source buttons
+  tools.py          -> PDF and URL text extraction
+  rag.py            -> chunking, embeddings, vector store, retrieval
+  agents.py         -> LLM and answer prompts
+  pipeline.py       -> connects source extraction + RAG + answer generation
+  uploads/
+  vector_store/</pre>
+
+      <h3>What each RAG function would do</h3>
+      <table>
+        <tr><th>Function</th><th>File</th><th>Purpose</th></tr>
+        <tr><td><span class="mono">split_text</span></td><td><span class="mono">rag.py</span></td><td>Break PDF/URL text into small overlapping chunks.</td></tr>
+        <tr><td><span class="mono">build_vector_store</span></td><td><span class="mono">rag.py</span></td><td>Create embeddings and save chunks in FAISS.</td></tr>
+        <tr><td><span class="mono">load_vector_store</span></td><td><span class="mono">rag.py</span></td><td>Load saved vector database for repeated questions.</td></tr>
+        <tr><td><span class="mono">retrieve_chunks</span></td><td><span class="mono">rag.py</span></td><td>Retrieve top relevant chunks for the user question.</td></tr>
+        <tr><td><span class="mono">format_context</span></td><td><span class="mono">rag.py</span></td><td>Combine retrieved chunks and citations into LLM-ready context.</td></tr>
+      </table>
+
+      <h3>Where RAG fits in current pipeline</h3>
+      <pre>Current:
+extracted PDF/web text -> writer prompt -> answer
+
+RAG:
+extracted PDF/web text -> chunks -> embeddings -> vector store
+question -> retriever -> relevant chunks -> writer prompt -> answer</pre>
+    </section>
+
+    <section id="multi">
+      <h2>9. Multi-Document Comparison</h2>
+      <p>Multi-document comparison is still RAG, but with metadata. The system stores chunks from different source types and retrieves from all of them.</p>
+
+      <h3>Example metadata</h3>
+      <pre>{
+  "source_type": "annual_report",
+  "company": "Infosys",
+  "year": "2025",
+  "page": 121,
+  "source": "infosys-ar-25.pdf"
+}</pre>
+
+      <pre>{
+  "source_type": "investor_page",
+  "company": "Infosys",
+  "date": "latest",
+  "source": "https://www.infosys.com/investors/..."
+}</pre>
+
+      <h3>How comparison works</h3>
+      <pre>User asks:
+Compare the annual report and latest investor page.
+
+Retriever finds:
+- annual report chunks about business, risks, financial performance
+- investor page chunks about latest quarterly results
+
+LLM compares:
+- what stayed same
+- what changed
+- new risks
+- latest outlook</pre>
+
+      <h3>Interview answer</h3>
+      <div class="card answer">
+        <p>For multi-document comparison, I would still use RAG, but I would store metadata with every chunk. Annual report chunks, investor-page chunks and news chunks would all go into the vector database with source type, page number, URL and company metadata. When the user asks a comparison question, the retriever can fetch relevant chunks from each source type, and the LLM can compare them in a structured way.</p>
+      </div>
+    </section>
+
+    <section id="web">
+      <h2>10. Web Search and URL Handling</h2>
+      <h3>Two different web cases</h3>
+      <table>
+        <tr><th>Case</th><th>What user gives</th><th>Tool/system</th><th>Explanation</th></tr>
+        <tr><td>User provides URL</td><td>Specific investor/news URL</td><td><span class="mono">requests</span> + <span class="mono">BeautifulSoup</span> or LangChain web loader</td><td>Scrape that exact page and add it to sources.</td></tr>
+        <tr><td>User asks for latest web results</td><td>No fixed URL, only a search query</td><td>Tavily / search API inside LangChain</td><td>Search the web, collect top sources, then summarize.</td></tr>
+      </table>
+
+      <h3>Current project</h3>
+      <p>Your current project supports the first case: the user pastes investor URLs or news URLs, and <span class="mono">scrape_url</span> extracts readable page text.</p>
+
+      <h3>Future web-search upgrade</h3>
+      <pre>User asks:
+Find latest Infosys updates and compare with annual report.
+
+Web search tool:
+-> searches web for latest Infosys investor/news pages
+-> extracts top reliable pages
+-> stores/sends results to RAG pipeline
+-> LLM answers with web source citations</pre>
+    </section>
+
+    <section id="limitations">
+      <h2>11. Limitations and Industry-Level Improvements</h2>
+      <table>
+        <tr><th>Area</th><th>Current limitation</th><th>Industry-level improvement</th></tr>
+        <tr><td>Long reports</td><td>Text truncation can miss important pages.</td><td>Chunking + embeddings + vector retrieval.</td></tr>
+        <tr><td>Citations</td><td>Basic sources but not exact page citations.</td><td>Store page metadata and cite each answer point.</td></tr>
+        <tr><td>Multiple documents</td><td>Can combine sources, but no structured cross-document retrieval.</td><td>Metadata filtering and multi-document comparison prompts.</td></tr>
+        <tr><td>Web search</td><td>Only user-provided URLs.</td><td>Add Tavily/search API for live web search.</td></tr>
+        <tr><td>Hallucination</td><td>LLM can still overstate or miss context.</td><td>Strict prompts, citations, answer validation and "not found in sources" handling.</td></tr>
+        <tr><td>Security</td><td>Student project API key/session handling.</td><td>User authentication, encryption, access control and audit logs.</td></tr>
+        <tr><td>Evaluation</td><td>No automatic correctness testing.</td><td>Question-answer test set, source coverage checks and feedback tracking.</td></tr>
+      </table>
+    </section>
+
+    <section id="questions">
+      <h2>12. Expected Interview Questions</h2>
+      <table>
+        <tr><th>Question</th><th>Strong answer</th></tr>
+        <tr><td>Is your current assistant using RAG?</td><td>Yes. It uses a simple FAISS-based RAG pipeline: PDF/URL text is loaded, split into chunks, embedded with OpenAI embeddings, stored in FAISS and retrieved using similarity search before answer generation.</td></tr>
+        <tr><td>Which vector database is used?</td><td>FAISS is used as the vector database. Chroma is not used. FAISS was chosen because it is local, lightweight and easy to explain for a beginner-friendly project.</td></tr>
+        <tr><td>Why do we need RAG?</td><td>Because annual reports are too long to send completely to the LLM. RAG retrieves only the relevant sections for a question, improving accuracy, reducing token usage and enabling citations.</td></tr>
+        <tr><td>What is chunking?</td><td>Chunking means splitting a large document into smaller pieces. In this project, pages or sections of annual reports would be split into chunks before embedding.</td></tr>
+        <tr><td>What is an embedding?</td><td>An embedding is a numeric vector that represents the meaning of text. Similar financial text chunks have similar vectors.</td></tr>
+        <tr><td>What is a vector database?</td><td>A vector database stores embeddings and helps search the most semantically similar chunks to a user question.</td></tr>
+        <tr><td>What is similarity search?</td><td>It compares the user's query embedding with document chunk embeddings and returns the most relevant chunks.</td></tr>
+        <tr><td>How would you handle multiple documents?</td><td>I would store all chunks in the same vector database with metadata like source type, page, URL, company and year. The retriever can then fetch relevant chunks across documents or filter by source type.</td></tr>
+        <tr><td>How is web search different from URL scraping?</td><td>URL scraping reads a specific link given by the user. Web search finds new links from the internet using a search API, then extracts useful content from those results.</td></tr>
+        <tr><td>Why Chainlit instead of React?</td><td>Chainlit is already built for LLM chat apps and gives file upload, settings, actions and streaming. I improved it with custom theme, CSS and source buttons while keeping the code explainable.</td></tr>
+        <tr><td>What are the new UI updates?</td><td>I added separate buttons for PDF reports, investor URLs, news URLs, source viewing and source clearing. I added answer style settings and improved the dark theme using custom CSS and theme variables.</td></tr>
+        <tr><td>Why FAISS instead of Chroma?</td><td>I used FAISS because this is a local, beginner-friendly project. FAISS is lightweight, fast for similarity search and easy to explain. Chroma is better when I need persistent collections, document management and a database-like workflow.</td></tr>
+        <tr><td>Is Chroma better than FAISS?</td><td>Not always. FAISS is better for simple local vector search. Chroma is better for persistent document stores and app-like data management. For this project, FAISS is enough because I rebuild the index from uploaded sources during a run.</td></tr>
+        <tr><td>Are there other vector database options?</td><td>Yes. Apart from FAISS and Chroma, industry systems may use Pinecone, Weaviate, Qdrant, Milvus, Elasticsearch/OpenSearch vector search or PostgreSQL with pgvector. The choice depends on scale, persistence, filtering, latency and deployment needs.</td></tr>
+        <tr><td>Why LangChain? Why not call OpenAI API directly?</td><td>I could call OpenAI directly, but LangChain gives a clean structure for prompts, tools, chains, document objects, text splitters, embeddings and vector stores. It makes the project modular and easier to extend from simple Q&A to RAG and agents.</td></tr>
+        <tr><td>What is the need for a framework?</td><td>A framework reduces repeated boilerplate. Instead of manually writing every prompt call, parser, tool wrapper and retrieval step, LangChain provides standard building blocks. For learning, it also helps me understand how real LLM pipelines are composed.</td></tr>
+        <tr><td>Why OpenAI embeddings?</td><td>I used OpenAI embeddings because they are easy to integrate with LangChain and work well for semantic search. For a local/free version, I could use sentence-transformers, but OpenAI embeddings are simpler and reliable for this project.</td></tr>
+        <tr><td>Why not use only keyword search?</td><td>Keyword search matches exact words, but financial questions may use different wording. For example, “risk outlook” may relate to “uncertainties,” “headwinds” or “forward-looking statements.” Embedding search captures meaning, not just exact words.</td></tr>
+        <tr><td>Why not send the full PDF to the LLM?</td><td>Annual reports can be very long and may exceed context limits or waste tokens. RAG retrieves only the most relevant chunks, which is cheaper, faster and usually more accurate.</td></tr>
+        <tr><td>What are the limitations of your FAISS setup?</td><td>The current FAISS index is built fresh during each run and is not saved permanently. It also has basic source metadata. In an industry version, I would persist the index, add page citations, add filters and possibly add reranking.</td></tr>
+        <tr><td>How would you improve retrieval quality?</td><td>I would tune chunk size, chunk overlap and top-k, add metadata filtering, add reranking, store page-level metadata and create a small evaluation set of questions to test whether the retrieved chunks actually contain the answer.</td></tr>
+      </table>
+    </section>
+
+    <section id="answers">
+      <h2>13. Ready-to-Speak Answers</h2>
+
+      <h3>Q1. Explain your Financial AI assistant after the UI upgrade.</h3>
+      <div class="card answer">
+        <p>I built a Chainlit-based Financial AI Research Assistant. The user can upload an annual report PDF, add investor URLs, add news URLs and then ask a natural finance research question. The backend extracts PDF and URL text, splits it into chunks, creates OpenAI embeddings, stores them in FAISS and retrieves the most relevant chunks before the writer chain generates the answer. I also added a premium dark UI, answer style settings and live agent activity so the workflow is transparent.</p>
+      </div>
+
+      <h3>Q2. How does RAG improve this project?</h3>
+      <div class="card answer">
+        <p>RAG improves the project by removing the old limitation of passing raw or truncated source text to the LLM. Now the project splits PDFs and URLs into chunks, creates embeddings, stores them in FAISS and retrieves only the most relevant chunks for each question. This makes answers more focused, supports long reports better and reduces irrelevant context.</p>
+      </div>
+
+      <h3>Q3. What is the difference between the old approach and the new RAG approach?</h3>
+      <div class="card answer">
+        <p>In the old approach, I extracted text from a PDF or URL and sent a limited amount of that text directly to the LLM as context. In the new RAG approach, I first index the source documents: chunk them, embed them and store them in FAISS. For each question, similarity search retrieves the most relevant chunks and sends only those chunks to the LLM. So the old approach was direct context passing, while the new approach is search-then-answer.</p>
+      </div>
+
+      <h3>Q4. Why is RAG useful in finance?</h3>
+      <div class="card answer">
+        <p>Finance requires source-backed answers. Annual reports and investor documents are long, and important information can be hidden in risk factors, notes, management commentary or segment results. RAG helps search those documents semantically and retrieve the exact relevant sections. This makes the assistant more useful for financial highlights, risk analysis, outlook comparison and multi-document research.</p>
+      </div>
+
+      <h3>Q5. Which vector database is used in this project?</h3>
+      <div class="card answer">
+        <p>The project uses FAISS as the vector database. In <span class="mono">rag.py</span>, PDF and URL chunks are embedded using OpenAI embeddings and stored in FAISS. For each question, FAISS similarity search retrieves the most relevant chunks. Chroma is not used because one vector store is enough, and FAISS is simpler for this local project.</p>
+      </div>
+
+      <h3>Q6. What would be your next implementation step?</h3>
+      <div class="card answer">
+        <p>My next step would be to make the RAG system more production-like. I would save the FAISS index on disk, add stricter page-level citations, add reranking for better retrieval quality and support multiple company documents across different years. The current version already has the core RAG flow, but these improvements would make it closer to an industry document research assistant.</p>
+      </div>
+
+      <h3>Q7. Why did you choose FAISS instead of Chroma?</h3>
+      <div class="card answer">
+        <p>I chose FAISS because my project is a local, beginner-friendly RAG assistant. I needed a simple vector database that can store embeddings and perform fast similarity search without extra server setup. FAISS is lightweight, runs locally and is easy to explain: chunks go in, embeddings are stored, and similarity search returns relevant chunks. Chroma is also good, but it is more useful when I want persistent collections, easier document management and a more database-like workflow. For my current project, FAISS is the simpler and sufficient choice.</p>
+      </div>
+
+      <h3>Q8. Is there any better option than FAISS?</h3>
+      <div class="card answer">
+        <p>It depends on the use case. For a small local project, FAISS is a very good option. For a production app where many users upload many documents and the index must be saved, searched and filtered repeatedly, Chroma, Qdrant, Weaviate, Pinecone, Milvus or pgvector may be better. If the system needs cloud scale and managed infrastructure, Pinecone or Weaviate can be useful. If the system must stay open-source and self-hosted, Qdrant, Milvus or pgvector are strong options. So FAISS is not always the best; it is the best fit for my current simple local RAG version.</p>
+      </div>
+
+      <h3>Q9. Why did you use LangChain? Could you do it directly?</h3>
+      <div class="card answer">
+        <p>Yes, I could build the whole project directly using the OpenAI API, pypdf, BeautifulSoup and FAISS without LangChain. But then I would manually write more boilerplate for prompts, document objects, text splitting, embeddings, vector store connection, output parsing and tools. LangChain gives reusable building blocks for these steps. In my project, LangChain helps keep the workflow modular: tools are in <span class="mono">tools.py</span>, prompts and LLM chains are in <span class="mono">agents.py</span>, and RAG logic is in <span class="mono">rag.py</span>. So LangChain is not compulsory, but it makes the project easier to structure and extend.</p>
+      </div>
+
+      <h3>Q10. If LangChain adds abstraction, why not avoid it?</h3>
+      <div class="card answer">
+        <p>LangChain does add abstraction, so for a very small script direct API calls may be simpler. But my goal was not only to call an LLM once; I wanted a document research pipeline with PDF reading, web scraping, prompts, embeddings, vector search, retrieval and a chat UI. In that situation, a framework helps because each component has a standard place. I also kept the code simple and separated into few files, so I get the benefit of LangChain without making the project too complex.</p>
+      </div>
+
+      <h3>Q11. Why did you use OpenAI embeddings instead of local embeddings?</h3>
+      <div class="card answer">
+        <p>I used OpenAI embeddings because they integrate easily with LangChain and give good semantic search quality without downloading large local models. This keeps the project easier to run and explain. If I wanted a free/offline version, I could use sentence-transformers like <span class="mono">all-MiniLM-L6-v2</span>, but then I would need extra local model dependencies. For this project, OpenAI embeddings keep the RAG pipeline clean.</p>
+      </div>
+
+      <h3>Q12. Why not just use keyword search instead of embeddings?</h3>
+      <div class="card answer">
+        <p>Keyword search only matches exact words. In finance, the same idea can appear in different words. A user may ask about “business risks,” while the report may say “uncertainties,” “headwinds,” “macroeconomic pressure” or “client spending slowdown.” Embeddings capture semantic meaning, so they can retrieve relevant chunks even when the exact words are different. That is why embeddings are useful in a research assistant.</p>
+      </div>
+
+      <h3>Q13. What is weak in your current RAG version?</h3>
+      <div class="card answer">
+        <p>The current version builds the FAISS index fresh for each run, so it is simple but not optimized for repeated large-scale use. It also has basic source metadata and not strict page-level citation in every final point. It does not have reranking, user authentication, document history, automatic evaluation or production monitoring. These are not failures; they are the next realistic improvements if I convert it into a production-grade research system.</p>
+      </div>
+
+      <h3>Q14. How would you make it industry-level?</h3>
+      <div class="card answer">
+        <p>I would persist the vector database, store document metadata properly, add page-level citations, add reranking, evaluate retrieval quality on a test set, support multiple companies and years, add source filters, add document access control and monitor answer quality. For UI, I could keep Chainlit for fast LLM prototyping or build a React frontend if I need a fully custom product interface.</p>
+      </div>
+    </section>
+
+    <section>
+      <h2>14. Final Do and Do Not</h2>
+      <div class="card success">
+        <p><strong>Say:</strong> "My current assistant uses a simple FAISS-based RAG pipeline for PDF and URL research."</p>
+        <p><strong>Say:</strong> "The project uses chunking, OpenAI embeddings, FAISS vector retrieval, source metadata and LangChain prompt chains."</p>
+        <p><strong>Say:</strong> "The UI was improved using Chainlit actions, settings, custom CSS and theme variables."</p>
+      </div>
+      <div class="card warning">
+        <p><strong>Do not say:</strong> "It uses Chroma." It uses FAISS, not Chroma.</p>
+        <p><strong>Do not say:</strong> "The agent always gives correct answers." Say source-backed answers still need human verification.</p>
+        <p><strong>Do not say:</strong> "It is exactly like Claude or Sharly." Say it is a student-built simplified research assistant inspired by industry workflows.</p>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

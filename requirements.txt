@@ -1,0 +1,11 @@
+requests
+beautifulsoup4
+pypdf
+langchain
+langchain-core
+langchain-community
+langchain-text-splitters
+langchain-openai
+openai
+chainlit
+faiss-cpu

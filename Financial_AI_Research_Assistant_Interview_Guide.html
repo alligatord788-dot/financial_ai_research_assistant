@@ -1,0 +1,686 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Financial AI Research Assistant - Interview Guide</title>
+  <style>
+    :root {
+      --bg: #f5f7fb;
+      --paper: #ffffff;
+      --ink: #172033;
+      --muted: #5f6b7d;
+      --line: #d9e0ee;
+      --blue: #1f4fd6;
+      --blue-soft: #eaf0ff;
+      --green: #087443;
+      --green-soft: #eafaf2;
+      --red: #b42318;
+      --red-soft: #fff1f0;
+      --amber: #a15c00;
+      --amber-soft: #fff7df;
+      --purple: #6941c6;
+      --purple-soft: #f3edff;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: Inter, "Segoe UI", Arial, sans-serif;
+      line-height: 1.55;
+      font-size: 15.5px;
+    }
+
+    header {
+      background: #101828;
+      color: #fff;
+      padding: 34px 28px;
+      border-bottom: 5px solid var(--blue);
+    }
+
+    .wrap {
+      max-width: 1180px;
+      margin: 0 auto;
+    }
+
+    h1 {
+      margin: 0 0 10px;
+      font-size: clamp(32px, 5vw, 52px);
+      line-height: 1.05;
+      letter-spacing: 0;
+    }
+
+    h2 {
+      margin: 34px 0 12px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid var(--line);
+      font-size: 26px;
+    }
+
+    h3 {
+      margin: 22px 0 8px;
+      font-size: 19px;
+    }
+
+    h4 {
+      margin: 12px 0 6px;
+      font-size: 16px;
+    }
+
+    p { margin: 8px 0; }
+    ul, ol { margin: 8px 0 8px 22px; padding: 0; }
+    li { margin: 5px 0; }
+
+    main {
+      max-width: 1180px;
+      margin: 24px auto 60px;
+      padding: 0 18px;
+    }
+
+    section, .card {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 20px;
+      margin: 16px 0;
+      box-shadow: 0 8px 24px rgba(24, 32, 51, 0.045);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 12px 0;
+      font-size: 14px;
+    }
+
+    th, td {
+      border: 1px solid var(--line);
+      padding: 9px 10px;
+      vertical-align: top;
+    }
+
+    th {
+      background: var(--blue-soft);
+      text-align: left;
+      font-weight: 800;
+    }
+
+    tr:nth-child(even) td { background: #fbfcff; }
+
+    .subtitle {
+      max-width: 940px;
+      color: #d8e2ff;
+      font-size: 18px;
+    }
+
+    .toc {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(235px, 1fr));
+      gap: 8px;
+      padding: 14px;
+      background: var(--blue-soft);
+      border: 1px solid #c9d7ff;
+      border-radius: 12px;
+    }
+
+    .toc a {
+      color: #153da8;
+      text-decoration: none;
+      font-weight: 800;
+      padding: 7px 8px;
+      background: #fff;
+      border-radius: 8px;
+      border: 1px solid #d5defa;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px;
+    }
+
+    .pill {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--blue-soft);
+      color: #173ea5;
+      font-size: 12px;
+      font-weight: 800;
+      margin: 2px 4px 2px 0;
+    }
+
+    .good { border-left: 5px solid var(--green); background: var(--green-soft); }
+    .warn { border-left: 5px solid var(--amber); background: var(--amber-soft); }
+    .bad { border-left: 5px solid var(--red); background: var(--red-soft); }
+    .deep { border-left: 5px solid var(--purple); background: var(--purple-soft); }
+    .qa { border-left: 5px solid var(--blue); }
+    .small { color: var(--muted); font-size: 13px; }
+    .mono { font-family: Consolas, "Courier New", monospace; background: #f0f2f7; padding: 1px 5px; border-radius: 4px; }
+    pre {
+      white-space: pre-wrap;
+      background: #0f172a;
+      color: #eef4ff;
+      border-radius: 10px;
+      padding: 14px;
+      overflow-x: auto;
+      font-size: 13px;
+      line-height: 1.45;
+    }
+    .answer { background: #101828; color: #f5f7ff; border-color: #101828; }
+    .answer h2, .answer h3 { border-color: #344054; color: #fff; }
+    .answer strong { color: #c7d7ff; }
+
+    @media print {
+      @page { size: A4; margin: 12mm; }
+      body { background: white; font-size: 12px; }
+      header { padding: 18px 0; }
+      main { margin: 0 auto; padding: 0; }
+      section, .card { break-inside: avoid; box-shadow: none; }
+      h2 { break-after: avoid; }
+      table { font-size: 10.5px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <h1>Financial AI Research Assistant Interview Guide</h1>
+      <p class="subtitle">A-Z preparation guide for your CV project: a Chainlit + LangChain assistant that reads PDF annual reports, scrapes investor/news URLs using BeautifulSoup, and uses OpenAI to answer finance research questions with live agent activity tracing.</p>
+    </div>
+  </header>
+
+  <main>
+    <nav class="toc">
+      <a href="#cv">CV Bullet Breakdown</a>
+      <a href="#story">Project Story</a>
+      <a href="#architecture">Architecture</a>
+      <a href="#tools">Tools & Libraries</a>
+      <a href="#pipeline">Pipeline</a>
+      <a href="#chainlit">Chainlit UI</a>
+      <a href="#langchain">LangChain Concepts</a>
+      <a href="#finance">Why Financial?</a>
+      <a href="#limitations">Limitations</a>
+      <a href="#questions">Expected Questions</a>
+      <a href="#doubts">Doubts Explained</a>
+      <a href="#answers">Ready Answers</a>
+      <a href="#flashcards">Flashcards</a>
+    </nav>
+
+    <section id="cv">
+      <h2>1. What Interviewers See on Your CV</h2>
+      <div class="card qa">
+        <p><strong>Financial AI Research Assistant | LangChain, OpenAI, BeautifulSoup, Chainlit, Agentic AI (Feb 2026 - May 2026)</strong></p>
+        <ul>
+          <li>Built OpenAI-powered research assistant using PDF reading, BeautifulSoup web scraping and simple LangChain agent workflow</li>
+          <li>Created PDF and web agents to extract financial information, answer user questions and generate structured research briefs</li>
+          <li>Developed Chainlit chat interface for URL-based research, PDF-path input, agent activity tracing and finance brief generation</li>
+        </ul>
+      </div>
+
+      <h3>How to decode each phrase</h3>
+      <table>
+        <tr><th>CV phrase</th><th>What it means</th><th>What they may ask</th></tr>
+        <tr><td>Financial AI Research Assistant</td><td>A chat-based tool that answers questions using annual reports and investor/news web pages.</td><td>Why is it financial? Can it work for other domains?</td></tr>
+        <tr><td>LangChain</td><td>Framework used to connect LLMs, tools, prompts, agents and output parsers.</td><td>What exactly did LangChain do here?</td></tr>
+        <tr><td>OpenAI</td><td>The LLM provider used through <span class="mono">ChatOpenAI</span>, mainly <span class="mono">gpt-4o-mini</span>.</td><td>Can you use other models? Why OpenAI-powered?</td></tr>
+        <tr><td>BeautifulSoup</td><td>Python library used to parse HTML and extract readable text from web pages.</td><td>How did web scraping work?</td></tr>
+        <tr><td>Chainlit</td><td>Chat UI framework for LLM apps, used for PDF upload, URL input, settings and live activity logs.</td><td>Why Chainlit instead of Streamlit?</td></tr>
+        <tr><td>Agentic AI</td><td>LLM-driven workflow where agents use tools like PDF reader and URL scraper.</td><td>Is this a real multi-agent system or a simple pipeline?</td></tr>
+      </table>
+    </section>
+
+    <section id="story">
+      <h2>2. Your 60-Second Project Story</h2>
+      <div class="card answer">
+        <p><strong>Short answer:</strong> I built a simple financial research assistant that can take a company annual report PDF and investor/news URLs, extract useful text from both sources, and answer a user's finance-related question. The app uses Chainlit as the chat interface, LangChain agents to call tools, BeautifulSoup for web scraping, pypdf for PDF reading and OpenAI through ChatOpenAI for summarization and answer generation. I also added live agent activity tracing so the user can see whether the assistant is reading the PDF, scraping URLs, combining sources or writing the final answer.</p>
+      </div>
+
+      <h3>Project goal</h3>
+      <ul>
+        <li>Reduce manual reading time for annual reports, investor pages and business updates.</li>
+        <li>Allow a user to ask natural questions like "What are the key risks?" or "Summarize the business outlook."</li>
+        <li>Combine offline document information and online web-page information in one structured answer.</li>
+        <li>Show the pipeline steps live so the app feels more transparent than a black-box chatbot.</li>
+      </ul>
+
+      <h3>One-line non-technical explanation</h3>
+      <p>It is like a junior research analyst that reads a PDF report and investor web pages, then prepares a short answer and research brief for the question asked.</p>
+    </section>
+
+    <section id="architecture">
+      <h2>3. Project Architecture and File Structure</h2>
+      <table>
+        <tr><th>File</th><th>Role</th><th>Simple explanation</th></tr>
+        <tr><td><span class="mono">tools.py</span></td><td>PDF and web tools</td><td>Contains <span class="mono">read_pdf</span> and <span class="mono">scrape_url</span>, decorated as LangChain tools.</td></tr>
+        <tr><td><span class="mono">agents.py</span></td><td>LLM, agents and chains</td><td>Builds OpenAI model, web agent, PDF agent, writer chain and summary chain.</td></tr>
+        <tr><td><span class="mono">pipeline.py</span></td><td>Step-by-step orchestration</td><td>Runs PDF reading, web scraping, content combination, answer writing and summary generation.</td></tr>
+        <tr><td><span class="mono">chainlit_app.py</span></td><td>Chat UI</td><td>Handles API key setting, PDF upload, URL input, user question and live agent activity display.</td></tr>
+        <tr><td><span class="mono">requirements.txt</span></td><td>Dependencies</td><td>Lists requests, BeautifulSoup, pypdf, LangChain, OpenAI and Chainlit packages.</td></tr>
+      </table>
+
+      <h3>High-level flow</h3>
+      <pre>User question + optional PDF + optional URLs
+-> Chainlit app stores sources and API key
+-> pipeline.py starts live activity log
+-> PDF agent calls read_pdf tool if PDF exists
+-> Web agent calls scrape_url tool for each URL
+-> PDF text and web text are combined
+-> Writer chain creates final answer
+-> Summary chain creates research brief
+-> Chainlit displays answer, brief and activity trace</pre>
+
+      <h3>Full backend workflow in GenAI / Agentic AI language</h3>
+      <table>
+        <tr><th>Stage</th><th>Code used</th><th>What happens behind the scenes</th><th>GenAI meaning</th></tr>
+        <tr><td>1. User starts chat</td><td><span class="mono">on_chat_start</span> in <span class="mono">chainlit_app.py</span></td><td>Chainlit creates a chat session, stores empty values for API key, PDF path and URLs, then shows buttons for PDF upload, URL input and source viewing.</td><td>This is the application layer around the LLM. It controls user input and session state.</td></tr>
+        <tr><td>2. API key is saved</td><td><span class="mono">ChatSettings</span> and <span class="mono">on_settings_update</span> in <span class="mono">chainlit_app.py</span></td><td>The key is stored only in the current Chainlit user session or read from <span class="mono">OPENAI_API_KEY</span>.</td><td>The API key is the authentication token that allows the app to call the OpenAI LLM.</td></tr>
+        <tr><td>3. PDF is uploaded</td><td><span class="mono">upload_pdf</span> and <span class="mono">get_attached_pdf_path</span> in <span class="mono">chainlit_app.py</span></td><td>The uploaded PDF is copied into the local <span class="mono">uploads</span> folder and its file path is stored in the session.</td><td>This is document ingestion: the app receives a source document before asking the LLM anything.</td></tr>
+        <tr><td>4. URLs are pasted</td><td><span class="mono">paste_urls</span> and <span class="mono">on_message</span> in <span class="mono">chainlit_app.py</span></td><td>Clicking Paste URLs sets <span class="mono">waiting_for_urls=True</span>. The next message is saved as URL source text, not treated as a question.</td><td>This separates source collection from question answering, which makes the assistant less confusing.</td></tr>
+        <tr><td>5. User asks question</td><td><span class="mono">on_message</span> in <span class="mono">chainlit_app.py</span></td><td>The app collects the question, saved PDF path, saved URLs and API key, then calls <span class="mono">run_research_pipeline_live</span>.</td><td>This is the moment the GenAI workflow actually starts.</td></tr>
+        <tr><td>6. PDF agent runs</td><td><span class="mono">build_pdf_agent</span> in <span class="mono">agents.py</span> + <span class="mono">read_pdf</span> in <span class="mono">tools.py</span></td><td>LangChain creates an agent with one tool: <span class="mono">read_pdf</span>. The agent receives the instruction to read the PDF and extract useful financial information.</td><td>This is agentic AI because the LLM is connected to an external tool instead of only generating text.</td></tr>
+        <tr><td>7. PDF text extraction</td><td><span class="mono">read_pdf</span> in <span class="mono">tools.py</span></td><td><span class="mono">PdfReader</span> loops through PDF pages, extracts text, adds page labels and returns the first 12000 characters.</td><td>This is not embedding-based retrieval. It is direct text extraction and context passing.</td></tr>
+        <tr><td>8. Web agent runs</td><td><span class="mono">build_web_agent</span> in <span class="mono">agents.py</span> + <span class="mono">scrape_url</span> in <span class="mono">tools.py</span></td><td>LangChain creates a web agent with one tool: <span class="mono">scrape_url</span>. For each URL, the agent is asked to scrape and extract useful financial information.</td><td>The LLM delegates web-reading work to a Python function exposed as a tool.</td></tr>
+        <tr><td>9. Web text extraction</td><td><span class="mono">scrape_url</span> in <span class="mono">tools.py</span></td><td><span class="mono">requests</span> downloads HTML, BeautifulSoup removes scripts/styles/navigation and returns clean text limited to 8000 characters.</td><td>The HTML web page becomes plain text that the LLM can read.</td></tr>
+        <tr><td>10. Research context is built</td><td><span class="mono">run_research_pipeline_live</span> in <span class="mono">pipeline.py</span></td><td>PDF content and web content are joined into one text block called <span class="mono">research</span>.</td><td>This is the context supplied to the LLM. The model answers using this text.</td></tr>
+        <tr><td>11. Writer chain answers</td><td><span class="mono">write_answer</span> in <span class="mono">agents.py</span></td><td>A prompt template receives <span class="mono">{question}</span> and <span class="mono">{research}</span>, sends them to <span class="mono">ChatOpenAI</span>, then <span class="mono">StrOutputParser</span> returns clean text.</td><td>This is a fixed LangChain chain: prompt -> LLM -> parser.</td></tr>
+        <tr><td>12. Summary chain creates brief</td><td><span class="mono">write_summary</span> in <span class="mono">agents.py</span></td><td>A second prompt asks the model to produce Business Overview, Financial Highlights, Key Risks and Outlook.</td><td>This makes a reusable finance research brief from the same extracted sources.</td></tr>
+        <tr><td>13. Activity appears live</td><td><span class="mono">add_step_live</span> in <span class="mono">pipeline.py</span> + <span class="mono">stream_token</span> in <span class="mono">chainlit_app.py</span></td><td>Every important step is streamed into the Agent Activity message while the pipeline is running.</td><td>This is not model reasoning visibility, but it is useful workflow transparency.</td></tr>
+      </table>
+
+      <h3>Important honesty: did we use full RAG?</h3>
+      <p><strong>Short answer:</strong> No, this simplified version is source-based document Q&A, not full vector-database RAG. It reads the PDF and URLs, extracts text and sends selected text directly into the LLM context. We did not create embeddings, store them in FAISS/Chroma, or perform similarity search in the current project.</p>
+      <p><strong>How to explain safely:</strong> "My current project uses an agentic source extraction pipeline. It is RAG-like in the sense that the model answers from external sources, but it is not full embedding-based RAG. A production upgrade would add chunking, embeddings, vector database retrieval and page-level citations."</p>
+
+      <h3>Explain the whole project as one connected story</h3>
+      <div class="card answer">
+        <p><strong>Use this story when explaining the architecture:</strong></p>
+        <p>In my project, the user first opens a Chainlit chatbot. Chainlit is not the AI model; it is the interface. It stores the API key, uploaded PDF path and pasted URLs in the current chat session. When the user uploads a PDF, the file is saved inside the local <span class="mono">uploads</span> folder. When the user pastes URLs, they are saved as source links. After that, the user asks a normal research question like: "Compare the annual report and investor page. Give financial highlights, outlook and key risks."</p>
+        <p>Now the backend pipeline starts. <span class="mono">pipeline.py</span> first checks whether a PDF exists. If yes, it builds a PDF agent from <span class="mono">agents.py</span>. That agent has access to one tool from <span class="mono">tools.py</span>: <span class="mono">read_pdf</span>. The tool uses <span class="mono">pypdf</span> to extract text page by page. Similarly, if URLs exist, the pipeline builds a web agent. That agent uses the <span class="mono">scrape_url</span> tool, which uses <span class="mono">requests</span> and <span class="mono">BeautifulSoup</span> to convert an HTML webpage into clean readable text.</p>
+        <p>After PDF and web content are extracted, the project combines both into one research context. Then <span class="mono">write_answer</span> sends the user's question plus extracted research content to the OpenAI model through a LangChain prompt chain. The model returns a structured answer. Then <span class="mono">write_summary</span> creates a short financial brief. So the project is an agentic AI workflow because the LLM is connected to tools, but it is also controlled because the final writing happens through fixed prompt templates.</p>
+      </div>
+
+      <h3>Your project workflow mapped to GenAI terms</h3>
+      <table>
+        <tr><th>GenAI term</th><th>What it means generally</th><th>What it means in your project</th></tr>
+        <tr><td>LLM</td><td>A large language model that understands text and generates text.</td><td>The OpenAI chat model called through <span class="mono">ChatOpenAI</span> in <span class="mono">agents.py</span>. It reads extracted research text and writes answers/briefs.</td></tr>
+        <tr><td>API key</td><td>A private key used to authenticate with a model provider.</td><td>Entered through Chainlit settings or terminal. <span class="mono">chainlit_app.py</span> stores it in session and passes it to <span class="mono">get_llm</span>.</td></tr>
+        <tr><td>Prompt</td><td>Instruction sent to the LLM.</td><td>The writer and summary instructions inside <span class="mono">write_answer</span> and <span class="mono">write_summary</span> in <span class="mono">agents.py</span>.</td></tr>
+        <tr><td>System prompt</td><td>Instruction that defines the model's role/behavior.</td><td>"You are a financial research assistant..." tells the model to behave like a finance research assistant.</td></tr>
+        <tr><td>Human prompt</td><td>User/task message sent to the model.</td><td>Contains <span class="mono">{question}</span> and <span class="mono">{research}</span>, then asks for sections like Short Answer, Key Points and Risks.</td></tr>
+        <tr><td>Tool</td><td>A Python function the agent can call.</td><td><span class="mono">read_pdf</span> and <span class="mono">scrape_url</span> in <span class="mono">tools.py</span>, decorated with <span class="mono">@tool</span>.</td></tr>
+        <tr><td>Agent</td><td>An LLM setup that can use tools to complete a task.</td><td>The PDF agent can call <span class="mono">read_pdf</span>; the web agent can call <span class="mono">scrape_url</span>.</td></tr>
+        <tr><td>Chain</td><td>A fixed sequence of steps.</td><td><span class="mono">writer_prompt | get_llm(...) | StrOutputParser()</span> means prompt goes to model, then response is parsed into text.</td></tr>
+        <tr><td>Context</td><td>Text given to the LLM while answering.</td><td>The combined PDF and web text stored as <span class="mono">research</span> in <span class="mono">pipeline.py</span>.</td></tr>
+        <tr><td>Context window</td><td>Maximum amount of text the LLM can read in one request.</td><td>Because annual reports can be huge, your code limits PDF text to 12000 characters and URL text to 8000 characters.</td></tr>
+        <tr><td>Tokens</td><td>Small text pieces processed by the model; roughly words/subwords.</td><td>Your PDF text, URL text, prompt and answer all consume tokens. More text means more cost and higher latency.</td></tr>
+        <tr><td>Chunking</td><td>Splitting a large document into small parts.</td><td>Not implemented in the current simplified project. Currently the project truncates text. Future version should chunk large annual reports.</td></tr>
+        <tr><td>Embedding</td><td>Numeric vector representation of text meaning.</td><td>Not created in your current project. In an upgraded version, each PDF/web chunk would become an embedding vector.</td></tr>
+        <tr><td>Vector database</td><td>Database for storing and searching embeddings.</td><td>Not used currently. Future version could use FAISS, Chroma or Pinecone to store annual report chunks.</td></tr>
+        <tr><td>Query embedding</td><td>Embedding of the user's question.</td><td>Not used currently. In full RAG, the question "What are key risks?" would become a vector and search similar chunks.</td></tr>
+        <tr><td>Similarity search</td><td>Finding chunks whose embeddings are closest to the query embedding.</td><td>Not used currently. Future upgrade would retrieve only the most relevant report pages instead of sending truncated text.</td></tr>
+        <tr><td>Retriever</td><td>Component that fetches relevant information for the LLM.</td><td>In your current project, retrieval is simple tool-based extraction: read PDF text and scrape URL text. In full RAG, retriever means vector search.</td></tr>
+        <tr><td>RAG</td><td>Retrieval-Augmented Generation: retrieve external information, then generate answer.</td><td>Your project is RAG-like because it uses external PDF/URL sources, but it is not full RAG because it does not use embeddings/vector retrieval.</td></tr>
+      </table>
+
+      <h3>How full RAG would work if upgraded</h3>
+      <pre>PDF / URL text
+-> split into smaller chunks
+-> convert each chunk into embedding vector
+-> store vectors in FAISS / Chroma / Pinecone
+-> convert user question into query embedding
+-> similarity search finds top relevant chunks
+-> LLM receives only those chunks plus the question
+-> answer is generated with source citations</pre>
+    </section>
+
+    <section id="tools">
+      <h2>4. Tools and Libraries You Used</h2>
+      <table>
+        <tr><th>Tool / library</th><th>Used for</th><th>How to explain in interview</th></tr>
+        <tr><td>Python</td><td>Main programming language</td><td>Used for backend logic, file handling, web requests and LLM orchestration.</td></tr>
+        <tr><td>Chainlit</td><td>Chat interface</td><td>Gave a ChatGPT-like interface with settings, PDF upload, actions and streaming activity logs.</td></tr>
+        <tr><td>LangChain</td><td>LLM workflow</td><td>Connected the LLM with tools, prompt templates, agents and output parsing.</td></tr>
+        <tr><td>OpenAI / ChatOpenAI</td><td>Language model</td><td>Generated answers and summaries from extracted research content.</td></tr>
+        <tr><td>BeautifulSoup</td><td>HTML parsing</td><td>Removed HTML tags, scripts and navigation to get clean readable webpage text.</td></tr>
+        <tr><td>requests</td><td>Fetching web pages</td><td>Downloaded URL HTML with timeout and browser-like User-Agent headers.</td></tr>
+        <tr><td>pypdf</td><td>PDF text extraction</td><td>Read annual report pages and extracted text page by page.</td></tr>
+        <tr><td>asyncio</td><td>Non-blocking UI support</td><td>Allowed slow LLM/tool calls to run without freezing the Chainlit activity trace.</td></tr>
+      </table>
+
+      <h3>Why these tools fit the project</h3>
+      <p>This project does not need heavy ML training. It needs document ingestion, web scraping, LLM reasoning and a clean chat interface. So the right stack is lightweight: pypdf + BeautifulSoup for data extraction, LangChain for orchestration, OpenAI for language reasoning and Chainlit for UI.</p>
+    </section>
+
+    <section id="pipeline">
+      <h2>5. Pipeline: What Happens Step by Step</h2>
+      <table>
+        <tr><th>Step</th><th>Code location</th><th>What happens</th><th>Why it is needed</th></tr>
+        <tr><td>1. Start pipeline</td><td><span class="mono">pipeline.py</span></td><td>Creates a state dictionary and starts activity logging.</td><td>Keeps track of progress and outputs.</td></tr>
+        <tr><td>2. Read PDF</td><td><span class="mono">build_pdf_agent</span> + <span class="mono">read_pdf</span></td><td>If a PDF path exists, the PDF agent calls the PDF reader tool.</td><td>Extracts annual report content.</td></tr>
+        <tr><td>3. Scrape URLs</td><td><span class="mono">build_web_agent</span> + <span class="mono">scrape_url</span></td><td>For each URL, the web agent calls the scraping tool.</td><td>Extracts investor/news page content.</td></tr>
+        <tr><td>4. Combine sources</td><td><span class="mono">pipeline.py</span></td><td>Merges PDF content and web content into one research context.</td><td>Gives the writer chain all available evidence.</td></tr>
+        <tr><td>5. Answer question</td><td><span class="mono">write_answer</span></td><td>Prompt asks the LLM to answer in structured format.</td><td>Turns raw extracted text into useful output.</td></tr>
+        <tr><td>6. Create brief</td><td><span class="mono">write_summary</span></td><td>Prompt asks the LLM for business overview, highlights, risks and outlook.</td><td>Produces a reusable research brief.</td></tr>
+      </table>
+
+      <h3>Live activity trace</h3>
+      <p>The live activity trace is not only cosmetic. It improves user trust because the user can see what the assistant is currently doing: reading PDF, scraping URL, combining content, writing answer or generating summary.</p>
+    </section>
+
+    <section id="chainlit">
+      <h2>6. Chainlit UI: What You Built</h2>
+      <table>
+        <tr><th>UI feature</th><th>What it does</th><th>Why it matters</th></tr>
+        <tr><td>Settings panel</td><td>Stores OpenAI API key in user session.</td><td>Keeps the chat box only for research questions.</td></tr>
+        <tr><td>Upload PDF action</td><td>Uses <span class="mono">AskFileMessage</span> to upload one PDF report.</td><td>Makes document input natural for users.</td></tr>
+        <tr><td>Paste URLs action</td><td>Sets a temporary waiting state and saves URL text from chat.</td><td>Separates source input from research question.</td></tr>
+        <tr><td>View Sources action</td><td>Shows currently saved PDF and URLs.</td><td>Lets user verify what sources will be used.</td></tr>
+        <tr><td>Agent Activity message</td><td>Streams progress tokens step by step.</td><td>Shows transparency while API calls are running.</td></tr>
+      </table>
+
+      <h3>Why Chainlit instead of Streamlit?</h3>
+      <p>Streamlit is excellent for dashboards and data apps. Chainlit is better for chatbot-style LLM projects because it gives chat messages, file upload, settings, actions and streaming responses in a conversation-first UI. Since your credit risk project already uses Streamlit, using Chainlit here also shows variety in LLM app development.</p>
+    </section>
+
+    <section id="langchain">
+      <h2>7. LangChain Concepts in This Project</h2>
+      <table>
+        <tr><th>Concept</th><th>Meaning</th><th>Where used</th></tr>
+        <tr><td>LLM</td><td>Large language model that reads text and generates answers.</td><td><span class="mono">ChatOpenAI(model="gpt-4o-mini")</span></td></tr>
+        <tr><td>Tool</td><td>A Python function exposed to the agent so it can perform an action.</td><td><span class="mono">@tool read_pdf</span>, <span class="mono">@tool scrape_url</span></td></tr>
+        <tr><td>Agent</td><td>LLM setup that can decide to call available tools.</td><td><span class="mono">create_agent(... tools=[read_pdf])</span>, <span class="mono">create_agent(... tools=[scrape_url])</span></td></tr>
+        <tr><td>Prompt template</td><td>Reusable instruction format with variables.</td><td><span class="mono">ChatPromptTemplate.from_messages</span></td></tr>
+        <tr><td>Chain</td><td>Sequence of operations connected with pipe syntax.</td><td><span class="mono">prompt | llm | StrOutputParser()</span></td></tr>
+        <tr><td>Output parser</td><td>Converts LLM response object into string.</td><td><span class="mono">StrOutputParser</span></td></tr>
+      </table>
+
+      <h3>Agent vs chain in your project</h3>
+      <p><strong>Agents</strong> are used for tool-calling tasks: reading PDF and scraping URLs. <strong>Chains</strong> are used for controlled writing tasks: final answer and research brief. This is a good design because tool use and writing are separated.</p>
+
+      <h3>Is it multi-agent?</h3>
+      <p>It is a simple multi-agent-style pipeline: one PDF agent, one web agent and writer/summary chains. It is not a fully autonomous multi-agent swarm. A safe answer is: "I designed it as a simple agentic research pipeline with separate PDF and web agents, then writer and summary chains for final output."</p>
+
+      <h3>Prompt structure used in the project</h3>
+      <p>Your project uses <strong>chat prompt templates</strong>, not a single plain text prompt. In <span class="mono">agents.py</span>, <span class="mono">ChatPromptTemplate.from_messages</span> creates a prompt with two roles:</p>
+      <ul>
+        <li><strong>System message:</strong> tells the model its role, for example "You are a financial research assistant."</li>
+        <li><strong>Human message:</strong> contains the actual task, variables like <span class="mono">{question}</span> and <span class="mono">{research}</span>, and the required answer format.</li>
+      </ul>
+
+      <h3>Prompt 1: writer prompt</h3>
+      <pre>System:
+You are a financial research assistant. Write clear and simple research answers.
+
+Human:
+Question:
+{question}
+
+Research content:
+{research}
+
+Write the answer in this format:
+- Short Answer
+- Key Points
+- Risks / Concerns
+- Sources Used</pre>
+      <p><strong>Type of prompt:</strong> role-based chat prompt + instruction prompt + structured output prompt. It tells the model who it is, what input to use and what output format to follow.</p>
+
+      <h3>Prompt 2: summary prompt</h3>
+      <pre>System:
+You are a financial research assistant. Summarize only from the given content.
+
+Human:
+Research content:
+{research}
+
+Create a short financial research brief with:
+- Business Overview
+- Financial Highlights
+- Key Risks
+- Outlook</pre>
+      <p><strong>Where the prompt came from:</strong> it was designed for this project manually. It follows common LangChain/CampusX-style prompt engineering: define role, pass context, specify exact sections. It was not copied from a dataset; it was created to match the finance research use case.</p>
+
+      <h3>How the prompt is filled in your project</h3>
+      <p>The prompt in <span class="mono">agents.py</span> is not sent empty. It has placeholders. When the user asks a question, <span class="mono">pipeline.py</span> builds the <span class="mono">research</span> text and then calls:</p>
+      <pre>write_answer(question, research, model_name, api_key)</pre>
+      <p>Inside <span class="mono">write_answer</span>, LangChain replaces:</p>
+      <ul>
+        <li><span class="mono">{question}</span> with the user's actual question.</li>
+        <li><span class="mono">{research}</span> with extracted PDF text + extracted web text.</li>
+      </ul>
+      <p>So if the user asks "What are Infosys key risks?", the final LLM request becomes: role = financial research assistant, question = user's question, context = extracted annual report/web text, output format = Short Answer, Key Points, Risks / Concerns, Sources Used.</p>
+
+      <h3>Why this prompt structure is useful</h3>
+      <table>
+        <tr><th>Prompt part</th><th>Why it is used</th></tr>
+        <tr><td>System role</td><td>Keeps the model focused on financial research instead of casual chat.</td></tr>
+        <tr><td>Question variable</td><td>Lets the user ask any finance question without changing code.</td></tr>
+        <tr><td>Research variable</td><td>Forces the model to use extracted PDF/URL text as context.</td></tr>
+        <tr><td>Fixed output headings</td><td>Makes answers easy to scan and explain.</td></tr>
+        <tr><td>"Summarize only from given content"</td><td>Reduces hallucination by telling the model not to rely freely on outside knowledge.</td></tr>
+      </table>
+    </section>
+
+    <section id="finance">
+      <h2>8. Why This Is a Financial AI Assistant</h2>
+      <p>The same technical structure can read other domains, but this project is called financial because its prompts, expected sources and output format are optimized for business and finance research.</p>
+      <table>
+        <tr><th>Financial design choice</th><th>Why it makes the project finance-focused</th></tr>
+        <tr><td>Source types</td><td>Annual reports, quarterly-result pages, investor pages and market updates are finance/business sources.</td></tr>
+        <tr><td>Prompt role</td><td>The system prompt says "You are a financial research assistant."</td></tr>
+        <tr><td>Output structure</td><td>Answer asks for short answer, key points, risks/concerns and sources used.</td></tr>
+        <tr><td>Research brief</td><td>Brief is structured as business overview, financial highlights, key risks and outlook.</td></tr>
+        <tr><td>Use case</td><td>Helps analysts quickly compare reports and investor updates before deeper manual review.</td></tr>
+      </table>
+
+      <h3>If asked: Can it answer other domains?</h3>
+      <p>Yes, technically it can read other documents and URLs because the extraction pipeline is domain-agnostic. But it will work best for finance because the prompts and output templates are designed for financial research. To adapt it to healthcare or legal documents, I would change the system prompt, output format, source quality checks and domain-specific evaluation criteria.</p>
+    </section>
+
+    <section id="limitations">
+      <h2>9. Limitations and Honest Answers</h2>
+      <table>
+        <tr><th>Limitation</th><th>Why it matters</th><th>How to answer safely</th></tr>
+        <tr><td>No vector database</td><td>Long PDFs are truncated to a fixed character limit.</td><td>This version is simple; a future version can add chunking, embeddings and retrieval.</td></tr>
+        <tr><td>Not guaranteed factual</td><td>LLMs can hallucinate or overgeneralize.</td><td>I force the answer to use provided research content and show sources, but manual verification is still needed.</td></tr>
+        <tr><td>Web scraping can fail</td><td>Some pages block requests, use JavaScript or require login.</td><td>The tool catches errors and returns a readable error message.</td></tr>
+        <tr><td>PDF extraction can be imperfect</td><td>Scanned/image PDFs may not have extractable text.</td><td>OCR would be needed for scanned reports.</td></tr>
+        <tr><td>OpenAI dependency</td><td>Requires valid API key, internet and credits.</td><td>Current implementation uses OpenAI; provider abstraction can be added for Claude/Gemini/local models.</td></tr>
+        <tr><td>Simple source citation</td><td>It does not yet provide exact page-level citations in the final answer.</td><td>The PDF reader preserves page labels internally; future version can pass citations into the answer template.</td></tr>
+        <tr><td>No embeddings or vector search</td><td>The app cannot search a long report section-by-section like a production RAG system.</td><td>I kept it simple for learning LangChain agents first; the next upgrade would add chunking, embeddings and a vector database.</td></tr>
+        <tr><td>No long-term memory</td><td>It stores sources in the current chat session only.</td><td>A production app would use a database for users, documents, past chats and audit logs.</td></tr>
+        <tr><td>No access control</td><td>Financial documents can be sensitive.</td><td>Industry systems need authentication, encryption, permission control and secure logging.</td></tr>
+        <tr><td>No evaluation pipeline</td><td>The app does not automatically score answer correctness.</td><td>A production system should evaluate factual accuracy, citation quality, latency and user feedback.</td></tr>
+      </table>
+
+      <h3>Comparison with industry AI assistants</h3>
+      <table>
+        <tr><th>Feature</th><th>Your current project</th><th>Industry-level system</th></tr>
+        <tr><td>Document size handling</td><td>Truncates PDF/web text to keep code simple.</td><td>Chunks documents, embeds chunks and retrieves only relevant passages.</td></tr>
+        <tr><td>Retrieval</td><td>Direct source text passed to LLM.</td><td>Vector database + keyword search + ranking/reranking.</td></tr>
+        <tr><td>Citations</td><td>Basic source awareness.</td><td>Exact page, paragraph, URL and timestamp citations.</td></tr>
+        <tr><td>Reliability</td><td>Needs human verification.</td><td>Uses guardrails, validation, eval datasets and monitoring.</td></tr>
+        <tr><td>Scale</td><td>Good for a few PDFs/URLs in one session.</td><td>Handles thousands/millions of documents with indexing and caching.</td></tr>
+        <tr><td>Security</td><td>Local student project setup.</td><td>User authentication, encryption, access control and compliance.</td></tr>
+        <tr><td>Tool use</td><td>PDF reader and URL scraper.</td><td>Search APIs, databases, calculators, market data APIs, document stores and workflow tools.</td></tr>
+      </table>
+    </section>
+
+    <section id="questions">
+      <h2>10. Questions Interviewers Can Ask - With Answers</h2>
+      <h3>Starting from your CV</h3>
+      <table>
+        <tr><th>Question</th><th>Strong answer</th></tr>
+        <tr><td>Explain this project in simple words.</td><td>I built a chatbot-style research assistant that reads a financial PDF and investor/news URLs, extracts useful content and answers questions like financial highlights, risks and outlook. It uses Chainlit for UI, LangChain for agents/chains, BeautifulSoup for web scraping, pypdf for PDF extraction and OpenAI for answer generation.</td></tr>
+        <tr><td>Why did you call it OpenAI-powered?</td><td>Because the core language reasoning is done through OpenAI's chat model using LangChain's ChatOpenAI wrapper. The model reads extracted research content and generates the final answer and brief.</td></tr>
+        <tr><td>Why is it financial?</td><td>The sources, prompts and output structure are finance-oriented: annual reports, investor pages, financial highlights, business outlook, key risks and research briefs. The underlying pipeline can be adapted to other domains, but this implementation is tuned for financial research.</td></tr>
+        <tr><td>What is Agentic AI here?</td><td>It means the LLM is not only generating text; it can use tools. In my project, the PDF agent can call the PDF reading tool and the web agent can call the URL scraping tool. The pipeline then combines the outputs and uses writer/summary chains.</td></tr>
+        <tr><td>What problem does it solve?</td><td>It reduces the time needed to manually read annual reports and investor pages. A user can upload sources and ask a direct question, then get a structured answer and short research brief.</td></tr>
+      </table>
+
+      <h3>Technical follow-up questions</h3>
+      <table>
+        <tr><th>Question</th><th>Strong answer</th></tr>
+        <tr><td>How does web scraping work?</td><td>The <span class="mono">scrape_url</span> tool uses <span class="mono">requests.get</span> to download the HTML, then BeautifulSoup removes scripts, styles, headers, footers and navigation. It extracts readable text, cleans extra spaces and limits content to 8000 characters.</td></tr>
+        <tr><td>How does PDF reading work?</td><td>The <span class="mono">read_pdf</span> tool uses <span class="mono">PdfReader</span> from pypdf. It loops through pages, extracts text page by page, adds page labels and returns a limited text block to the LLM.</td></tr>
+        <tr><td>What does LangChain do?</td><td>LangChain connects the model with tools and prompts. I used <span class="mono">create_agent</span> for PDF/web tool calling, <span class="mono">ChatPromptTemplate</span> for structured prompts and <span class="mono">StrOutputParser</span> to get clean string outputs.</td></tr>
+        <tr><td>What is the difference between an agent and a chain?</td><td>An agent can decide to call tools. A chain is a fixed sequence like prompt to model to parser. I used agents for extraction tasks and chains for final writing tasks.</td></tr>
+        <tr><td>Why did you use temperature 0?</td><td>Financial research should be consistent and less creative. Temperature 0 makes the model more deterministic and reduces variation in answers.</td></tr>
+        <tr><td>Why did you use async in Chainlit?</td><td>LLM calls and scraping can be slow. The async version uses <span class="mono">asyncio.to_thread</span> so blocking calls do not freeze the UI, and activity steps can stream live.</td></tr>
+        <tr><td>Where is the API key stored?</td><td>It is read from the terminal environment variable or from Chainlit settings, then stored in the user session for the current chat session. It should not be committed to GitHub.</td></tr>
+        <tr><td>Can you use Claude or Gemini instead of OpenAI?</td><td>Yes, conceptually. LangChain supports multiple providers, but the current code uses <span class="mono">langchain-openai</span> and <span class="mono">ChatOpenAI</span>. To use Claude/Gemini, I would replace the model wrapper and adjust requirements/API key handling.</td></tr>
+        <tr><td>What prompt did you use?</td><td>I used LangChain chat prompt templates. The writer prompt has a system role saying the model is a financial research assistant, then a human message containing the user's question, extracted research content and a fixed output format: Short Answer, Key Points, Risks / Concerns and Sources Used.</td></tr>
+        <tr><td>Did you create embeddings?</td><td>No. In this version, PDF and URL text are extracted and passed directly into the LLM context. I know that full RAG would split text into chunks, create embeddings, store them in a vector database and retrieve relevant chunks using similarity search.</td></tr>
+        <tr><td>What is the retrieval component in this project?</td><td>The retrieval component is simple source extraction: <span class="mono">read_pdf</span> retrieves text from uploaded PDFs and <span class="mono">scrape_url</span> retrieves text from web pages. It is not semantic vector retrieval yet.</td></tr>
+      </table>
+
+      <h3>Data science / product questions</h3>
+      <table>
+        <tr><th>Question</th><th>Strong answer</th></tr>
+        <tr><td>Is this RAG?</td><td>It is a simple retrieval-style document Q&A pipeline, but not full RAG with embeddings and vector search. It extracts source text directly and passes it into the LLM context. A stronger future version would chunk documents, embed chunks and retrieve top relevant sections.</td></tr>
+        <tr><td>What is the exact thought process if asked about RAG?</td><td>I would say: the project is RAG-like because answers are grounded in uploaded/web sources, but technically it is not full RAG because I did not use embeddings or a vector database. I first built the simpler agentic extraction pipeline; the next production upgrade would be embedding-based RAG.</td></tr>
+        <tr><td>How would you improve it?</td><td>I would add vector search, page-level citations, source ranking, OCR for scanned PDFs, better URL extraction, caching, document history and support for multiple model providers.</td></tr>
+        <tr><td>How would you evaluate it?</td><td>I would create a test set of finance questions with source-backed expected answers, then check factual accuracy, source coverage, citation correctness, latency and user usefulness.</td></tr>
+        <tr><td>What is the biggest risk?</td><td>The biggest risk is hallucination or missing important context due to truncated sources. That is why source display, concise prompts and future citation/retrieval improvements are important.</td></tr>
+        <tr><td>How can a finance team use it?</td><td>They can quickly compare annual reports and investor updates, extract risks and outlook, prepare first-pass research briefs and speed up analyst reading before deeper manual review.</td></tr>
+      </table>
+    </section>
+
+    <section id="doubts">
+      <h2>11. Doubts Explained in Simple Words</h2>
+
+      <h3>A. What is an AI research assistant?</h3>
+      <p>An AI research assistant is a tool that collects information from sources, reads it using an LLM and prepares a structured answer. In your project, the sources are PDFs and URLs, and the output is a finance-style answer plus a research brief.</p>
+
+      <h3>B. Is this the same as ChatGPT?</h3>
+      <p>No. ChatGPT alone answers from its general model knowledge or pasted text. Your app adds source input, tool use, PDF reading, web scraping, step-by-step pipeline and a fixed finance research output format. The LLM is the brain, but your app controls what sources it reads and how the answer is structured.</p>
+
+      <h3>C. What exactly happens when I upload a PDF?</h3>
+      <ol>
+        <li>Chainlit receives the PDF through <span class="mono">AskFileMessage</span>.</li>
+        <li>The app saves it into the <span class="mono">uploads</span> folder.</li>
+        <li>The saved PDF path is stored in Chainlit user session.</li>
+        <li>When the user asks a question, the PDF agent calls <span class="mono">read_pdf</span>.</li>
+        <li><span class="mono">read_pdf</span> extracts page text and sends useful content to the LLM pipeline.</li>
+      </ol>
+
+      <h3>D. What exactly happens when I paste a URL?</h3>
+      <ol>
+        <li>The user clicks "Paste URLs".</li>
+        <li>The app sets <span class="mono">waiting_for_urls=True</span>.</li>
+        <li>The next chat message is saved as URL text, not treated as a research question.</li>
+        <li>When the user asks the actual question, each URL is passed to the web agent.</li>
+        <li>The web agent calls <span class="mono">scrape_url</span> to extract readable webpage text.</li>
+      </ol>
+
+      <h3>E. Why not paste API key in chat?</h3>
+      <p>The final version uses Chainlit settings for API key because the chat should remain clean and natural. The chat box is for research questions; settings are for configuration; buttons/actions are for sources.</p>
+
+      <h3>F. What is BeautifulSoup doing?</h3>
+      <p>Web pages are HTML documents full of tags, menus, scripts and styling. BeautifulSoup parses the HTML tree and lets you remove unwanted tags such as <span class="mono">script</span>, <span class="mono">style</span>, <span class="mono">nav</span>, <span class="mono">header</span> and <span class="mono">footer</span>. Then <span class="mono">get_text()</span> extracts readable text for the LLM.</p>
+
+      <h3>G. Why limit text to 8000 or 12000 characters?</h3>
+      <p>LLMs have context limits and API cost/latency considerations. The project keeps the code simple by truncating web text and PDF text. It is acceptable for a simple project, but the improved version should use chunking and retrieval so important sections are not lost.</p>
+
+      <h3>H. What is a prompt template?</h3>
+      <p>A prompt template is a reusable instruction with placeholders. In your project, the writer prompt has placeholders for <span class="mono">{question}</span> and <span class="mono">{research}</span>. The chain fills them at runtime and sends the final prompt to the model.</p>
+
+      <h3>I. What is the writer chain?</h3>
+      <p>The writer chain converts extracted research content into a structured answer. It is not scraping or reading files; it is writing the final response using the combined PDF/web text.</p>
+
+      <h3>J. What is the summary chain?</h3>
+      <p>The summary chain creates a reusable research brief with business overview, financial highlights, key risks and outlook. It is useful when the user wants a quick company snapshot.</p>
+
+      <h3>K. What is live verbose / agent activity?</h3>
+      <p>Verbose activity means showing what the system is doing while it runs. In your project, activity steps are streamed into Chainlit: started pipeline, reading PDF, scraping URL, combining content, writing answer and creating summary. This makes the assistant more transparent.</p>
+
+      <h3>L. Why no embeddings/vector store here?</h3>
+      <p>The project was intentionally kept simple like the reference style you wanted. It directly reads source text and passes a limited amount to the LLM. Embeddings/vector stores are a stronger future upgrade for large PDFs because they allow searching relevant chunks instead of sending the whole document.</p>
+
+      <h3>M. What does "sources used" mean?</h3>
+      <p>It means the model should answer from the PDF and URL content provided by the pipeline. In the current version, source tracking is basic. A future version can attach exact PDF page numbers and URL snippets to each answer point.</p>
+
+      <h3>N. Why does the project look industry-relevant?</h3>
+      <p>Because many finance, consulting and analytics workflows involve reading reports, extracting key points, summarizing risks and comparing new updates. The project shows document processing, web data extraction, LLM orchestration, UI design and source-based answering in one workflow.</p>
+    </section>
+
+    <section id="answers" class="answer">
+      <h2>12. Ready-to-Speak Answers</h2>
+      <h3>Q1. Tell me about this project.</h3>
+      <p>I built a Chainlit-based Financial AI Research Assistant that reads annual report PDFs and investor/news URLs, extracts useful text using pypdf and BeautifulSoup, and uses LangChain with OpenAI to answer finance research questions. The pipeline has PDF and web agents, then writer and summary chains, with live activity tracing so the user can see what the assistant is doing.</p>
+
+      <h3>Q2. Why did you use LangChain?</h3>
+      <p>I used LangChain because it makes it easy to connect an LLM with tools and prompts. In this project, LangChain exposes PDF reading and URL scraping as tools, creates agents around those tools, and uses prompt chains for final answer generation and research brief creation.</p>
+
+      <h3>Q3. Why Chainlit?</h3>
+      <p>Chainlit is designed for conversational AI apps. It gave me a clean chat UI, settings for API key, PDF upload, source buttons and streaming activity logs without building a frontend from scratch.</p>
+
+      <h3>Q4. Why is it not just a normal chatbot?</h3>
+      <p>A normal chatbot answers from generic model knowledge or manually pasted text. This app has a source pipeline: it reads PDFs, scrapes URLs, combines research content and then answers with a fixed financial research structure.</p>
+
+      <h3>Q5. What would you improve next?</h3>
+      <p>I would add vector-search based retrieval, page-level citations, OCR for scanned PDFs, caching, source reliability scoring, multi-document comparison and support for other LLM providers like Claude or Gemini.</p>
+    </section>
+
+    <section id="flashcards">
+      <h2>13. Deep-Dive Flashcards</h2>
+      <table>
+        <tr><th>Question</th><th>Short answer</th></tr>
+        <tr><td>What is Chainlit?</td><td>A Python framework for building chat interfaces for LLM applications.</td></tr>
+        <tr><td>What is LangChain?</td><td>A framework for connecting LLMs with prompts, tools, agents, chains and parsers.</td></tr>
+        <tr><td>What is a tool?</td><td>A Python function exposed to an agent, such as PDF reading or URL scraping.</td></tr>
+        <tr><td>What is an agent?</td><td>An LLM workflow that can decide to call tools to complete a task.</td></tr>
+        <tr><td>What is a chain?</td><td>A fixed sequence of steps like prompt to LLM to output parser.</td></tr>
+        <tr><td>What is BeautifulSoup?</td><td>A Python library for parsing HTML and extracting readable webpage text.</td></tr>
+        <tr><td>What is pypdf?</td><td>A Python library used to extract text from PDF pages.</td></tr>
+        <tr><td>What is ChatOpenAI?</td><td>LangChain wrapper for calling OpenAI chat models.</td></tr>
+        <tr><td>Did you fine-tune an LLM?</td><td>No, I used a pretrained OpenAI chat model through API calls.</td></tr>
+        <tr><td>Is this full RAG?</td><td>No, it is a simple source-based Q&A pipeline; full RAG would add chunking, embeddings and vector retrieval.</td></tr>
+        <tr><td>Why temperature 0?</td><td>To make finance answers more stable and less creative.</td></tr>
+        <tr><td>What is the biggest limitation?</td><td>Long sources may be truncated and answers still need human verification.</td></tr>
+      </table>
+    </section>
+
+    <section>
+      <h2>14. Final Revision Checklist</h2>
+      <div class="grid">
+        <div class="card good">
+          <h3>You must be able to explain</h3>
+          <ul>
+            <li>PDF upload and PDF text extraction.</li>
+            <li>URL scraping using requests and BeautifulSoup.</li>
+            <li>LangChain agents vs chains.</li>
+            <li>Chainlit settings, actions and live activity trace.</li>
+            <li>Why the project is financial and not generic.</li>
+          </ul>
+        </div>
+        <div class="card warn">
+          <h3>Do not overclaim</h3>
+          <ul>
+            <li>Do not say you trained an LLM.</li>
+            <li>Do not say it guarantees factual answers.</li>
+            <li>Do not say it is full vector-database RAG.</li>
+            <li>Do not say it is a fully autonomous multi-agent system.</li>
+          </ul>
+        </div>
+        <div class="card deep">
+          <h3>Strong closing line</h3>
+          <p>The project shows how LLMs can be connected with document reading, web scraping and a chat interface to build a practical source-based finance research assistant, while still requiring citation, retrieval and verification upgrades for production use.</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>15. Sources Used for This Guide</h2>
+      <ul>
+        <li>Your project files: README, tools.py, agents.py, pipeline.py, chainlit_app.py and requirements.txt.</li>
+        <li>Your CV bullet wording for expected first-round project questions.</li>
+        <li>Your actual implementation choices: Chainlit UI, OpenAI API key settings, PDF upload, URL scraping and live activity tracing.</li>
+      </ul>
+    </section>
+  </main>
+</body>
+</html>
