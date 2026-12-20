@@ -76,7 +76,7 @@ This project uses **FAISS** as the vector database.
 
 FAISS is used locally inside `rag.py`. It stores embeddings of PDF and web chunks, then returns the most relevant chunks for the user's question.
 
-Chroma is not used in this project. Chroma is another vector database option, but for this beginner-friendly version FAISS is simpler and easier to explain.
+Chroma is not used in this project. Chroma is another vector database option.
 
 ## Example Questions
 
